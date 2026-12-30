@@ -83,7 +83,7 @@ body:has(.home.lit) .fx > .art:first-child { opacity: .12; }
 /* Palanca: la «màquina» de la showreel */
 .lever { --w: min(27cqw, 46cqh); position: absolute; z-index: 6; left: 0; bottom: 0; width: var(--w); aspect-ratio: 600 / 840; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 0 100%; transition: scale .5s; }
 .lever > .art { overflow: visible; }
-.lever .handle { left: 38.5%; top: 5%; width: 53%; height: 81.8%; right: auto; bottom: auto; transform-origin: 47.5% 79.5%; rotate: 0deg; transition: rotate .45s cubic-bezier(.4, 1.8, .5, 1); animation: tug 2.4s ease-in-out infinite; }
+.lever .handle { left: 38.5%; top: 2.46%; width: 58.9%; height: 84.4%; right: auto; bottom: auto; transform-origin: 42.7% 80%; rotate: 0deg; transition: rotate .45s cubic-bezier(.4, 1.8, .5, 1); animation: tug 2.4s ease-in-out infinite; }
 .home:not(.lit) .lever:hover .handle { animation: none; rotate: 5deg; }
 .lit .lever .handle { animation: none; rotate: 20deg; }
 .lit .lever { scale: .45; }
