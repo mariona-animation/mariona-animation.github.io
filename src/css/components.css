@@ -29,8 +29,9 @@ dialog video { width: 100%; max-height: 75vh; display: block; background: #000; 
 .posters { position: absolute; right: 3%; bottom: 0; z-index: 25; display: flex; gap: .4vw; transform: translateY(55%); transition: transform .5s cubic-bezier(.3, 1.3, .5, 1); }
 .posters.full { transform: translateY(6%); }
 .posters:hover, .posters:focus-within, .posters.peek { transform: translateY(6%); }
-.posters a { position: relative; display: block; width: var(--poster-w); aspect-ratio: 460 / 510; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
-.posters a:hover, .posters a:focus-visible { transform: translateY(-6%) scale(1.15); }
+.posters .item { position: relative; display: block; width: var(--poster-w); aspect-ratio: 460 / 510; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+.posters .item > a { position: absolute; inset: 0; }
+.posters .item:hover, .posters .item:focus-within { transform: translateY(-6%) scale(1.15); }
 body:has(.home.lit) .posters.full:not(:hover, :focus-within) { transform: translateY(66%); }
 
 /* ----- Home (teatret) ----- */
@@ -81,27 +82,29 @@ body:has(.home.lit) .fx > .art:first-child { opacity: .12; }
 
 /* Palanca: la «màquina» de la showreel */
 .lever { --w: min(27cqw, 46cqh); position: absolute; z-index: 6; left: 0; bottom: 0; width: var(--w); aspect-ratio: 600 / 840; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 0 100%; transition: scale .5s; }
-.lever > .art { overflow: visible; filter: drop-shadow(0 0 10px #ffc04d) drop-shadow(0 0 26px #ff9d1f); }
-.lever .handle { transform-origin: 47.8% 58.1%; rotate: 0deg; transition: rotate .45s cubic-bezier(.4, 1.8, .5, 1); animation: tug 2.4s ease-in-out infinite; }
-.home:not(.lit) .lever:hover .handle { animation: none; rotate: 7deg; }
-.lit .lever .handle { animation: none; rotate: 27deg; }
+.lever > .art { overflow: visible; }
+.lever .handle { left: 38.5%; top: 5%; width: 53%; height: 81.8%; right: auto; bottom: auto; transform-origin: 47.5% 79.5%; rotate: 0deg; transition: rotate .45s cubic-bezier(.4, 1.8, .5, 1); animation: tug 2.4s ease-in-out infinite; }
+.home:not(.lit) .lever:hover .handle { animation: none; rotate: 5deg; }
+.lit .lever .handle { animation: none; rotate: 20deg; }
 .lit .lever { scale: .45; }
 /* mentre es mira el vídeo, els cartells del menú s'enretiren */
 body:has(.home.lit) :is(.sign, .sign.active):not(:hover, :focus-visible) { --y: 0px; --s: .85; }
-@keyframes tug { 0%, 55%, 100% { rotate: 0deg; } 65% { rotate: 9deg; } 75% { rotate: -2deg; } 85% { rotate: 6deg; } }
-.lever .halo { position: absolute; left: -30%; right: -20%; top: -8%; bottom: -10%; background: radial-gradient(closest-side, rgba(255,196,84,.85), rgba(255,150,40,.35) 55%, transparent); animation: pulse 1.6s ease-in-out infinite; }
-.lit .lever .halo { animation: none; opacity: 0; }
-.lit .lever > .art { filter: none; }
-@keyframes pulse { 0%, 100% { opacity: .5; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes tug { 0%, 55%, 100% { rotate: 0deg; } 65% { rotate: 6deg; } 75% { rotate: -1deg; } 85% { rotate: 4deg; } }
 
-.nina { position: absolute; left: 70.5%; top: 11.25%; width: 11.23%; aspect-ratio: 177 / 312; z-index: 5; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 62%; animation: idle 3.4s ease-in-out infinite; }
+/* Nina asseguda a LinkedIn: cul i mà a la vora de dalt del cartell */
+.nina { position: absolute; left: 52%; bottom: 45.3%; width: 72%; aspect-ratio: 177 / 312; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transform-origin: 40% 62%; animation: breathing 3.4s ease-in-out infinite; }
 .nina img { object-fit: contain; }
-.nina:hover { animation-duration: .9s; }
 .nina.jump { animation: jump .7s ease-out; }
-.lit .nina:not(.jump) { animation-duration: 1.1s; }
-@keyframes idle { 0%, 100% { rotate: -3deg; } 50% { rotate: 4deg; } }
+.posters:not(.full) .nina { display: none; }
+@keyframes breathing { 50% { scale: 1 1.015; } }
 @keyframes jump { 30% { translate: 0 -28%; rotate: 8deg; } 60% { translate: 0 0; } 75% { translate: 0 -8%; } }
-.bubble { position: absolute; left: 85%; top: -8%; padding: 2px 12px; border-radius: 14px; background: var(--paper); color: var(--ink); font: 600 clamp(.9rem, 1.8cqw, 1.5rem) var(--hand); white-space: nowrap; opacity: 0; transition: opacity .25s; pointer-events: none; }
+
+/* Nina penjada: el punt de gir és la mà, que no es mou mai del marc */
+.showreel .hanger { position: absolute; left: 10.35%; top: 22.7%; width: 8.97%; aspect-ratio: 143 / 349; z-index: 5; overflow: visible; transform-origin: 32.9% 4.3%; }
+.lit .showreel .hanger { animation: dangle 2.4s ease-in-out .35s both; }
+@keyframes dangle { 18% { rotate: 9deg; } 38% { rotate: -10deg; scale: 1 1.05; } 54% { rotate: 7deg; scale: 1 1; } 69% { rotate: -4deg; } 83% { rotate: 1.8deg; } 0%, 100% { rotate: 0deg; } }
+
+.bubble { position: absolute; left: 85%; top: -8%; padding: 2px 12px; border-radius: 14px; background: var(--paper); color: var(--ink); font: 600 clamp(.9rem, 1.6vw, 1.5rem) var(--hand); white-space: nowrap; opacity: 0; transition: opacity .25s; pointer-events: none; }
 .nina:hover .bubble, .nina:focus-visible .bubble, .nina.jump .bubble { opacity: 1; }
 
 .dust { position: absolute; left: 20%; right: 20%; top: 5%; bottom: 12%; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.5s; }

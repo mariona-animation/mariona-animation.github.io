@@ -205,8 +205,8 @@
  },
  "nina": {
   "color": "transparent",
-  "label": "Nina asseguda al marc",
-  "src": "src/img/illustrations/home/nina.webp"
+  "label": "Nina asseguda al cartell de LinkedIn",
+  "src": "src/img/illustrations/marionetes/marioneta_linkedin.webp"
  },
  "projectsBg": {
   "color": "#4a3322",
@@ -506,9 +506,14 @@
   "label": "Base de la palanca",
   "src": "src/img/illustrations/home/palanca_base.webp"
  },
+ "ninaReel": {
+  "color": "transparent",
+  "label": "Nina penjada del marc de la showreel",
+  "src": "src/img/illustrations/marionetes/marioneta_showreel.webp"
+ },
  "leverHandle": {
   "color": "transparent",
-  "label": "Mànec de la palanca",
-  "src": "src/img/illustrations/home/palanca_manec.webp"
+  "label": "Nina amb el mànec de la palanca",
+  "src": "src/img/illustrations/marionetes/marioneta_palanca.webp"
  }
 }

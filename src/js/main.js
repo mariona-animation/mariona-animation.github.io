@@ -16,13 +16,12 @@ function Home() {
   const layer = (id, cls) => art(id, { fill: true, className: cls });
 
   const video = h("div", { class: "screen-video" });
-  const nina = h("button", { class: "nina", "aria-label": T.hello },
-    art("nina", { fill: true }), h("span", { class: "bubble", "aria-hidden": "true" }, T.hello));
   const reel = h("section", { class: "showreel", "aria-label": "Showreel", inert: true },
-    h("div", { class: "screen" }, video), layer("showreelFrame", "wood"), nina);
+    h("div", { class: "screen" }, video), layer("showreelFrame", "wood"),
+    art("ninaReel", { className: "hanger" }));
   const welcome = h("button", { class: "welcome", "aria-label": T.sign }, layer("welcome"));
   const lever = h("button", { class: "lever", "aria-label": T.lever, "aria-pressed": "false" },
-    h("span", { class: "halo", "aria-hidden": "true" }), layer("leverHandle", "handle"), layer("leverBase"));
+    layer("leverHandle", "handle"), layer("leverBase"));
 
   const set = (lit) => {
     if (lit === root.classList.contains("lit")) return;
@@ -34,9 +33,6 @@ function Home() {
   };
   lever.addEventListener("click", () => set(!root.classList.contains("lit")));
   welcome.addEventListener("click", () => { set(true); lever.focus({ preventScroll: true }); });
-  nina.addEventListener("click", () => {
-    nina.classList.remove("jump"); void nina.offsetWidth; nina.classList.add("jump");
-  });
 
   root.append(
     layer("stageOff", "bg"), layer("stageOn", "bg on"), layer("stageBeams", "bg beams"),
@@ -165,10 +161,15 @@ const path = () => (location.hash.replace(/^#/, "") || "/").replace(/\/+$/, "") 
 function shell() {
   const view = h("div", { class: "view", id: "view" }, h("div", { id: "main", tabindex: "-1" }));
   const links = C.NAV.map((n) => h("a", { href: `#${n.to}`, class: "sign", "data-to": n.to }, art(n.art, { fill: true }), h("span", { class: "sr" }, n.label)));
+  const nina = h("button", { class: "nina", "aria-label": C.HOME.hello,
+    onclick: () => { nina.classList.remove("jump"); void nina.offsetWidth; nina.classList.add("jump"); } },
+    art("nina", { fill: true }), h("span", { class: "bubble", "aria-hidden": "true" }, C.HOME.hello));
+  const poster = (href, label, id, external, extra) => h("div", { class: "item" },
+    h("a", { href, "aria-label": label, ...(external && { target: "_blank", rel: "noopener noreferrer" }) }, art(id, { fill: true })), extra);
   const posters = h("nav", { class: "posters", "aria-label": "Contact links" },
-    h("a", { href: C.CONFIG.linkedin, target: "_blank", rel: "noopener noreferrer", "aria-label": "LinkedIn" }, art("posterLinkedin", { fill: true })),
-    h("a", { href: `mailto:${C.CONFIG.email}`, "aria-label": "Email" }, art("posterMail", { fill: true })),
-    h("a", { href: C.CONFIG.cv, target: "_blank", rel: "noopener noreferrer", "aria-label": "CV" }, art("posterCv", { fill: true })));
+    poster(C.CONFIG.cv, "CV", "posterCv", true),
+    poster(`mailto:${C.CONFIG.email}`, "Email", "posterMail"),
+    poster(C.CONFIG.linkedin, "LinkedIn", "posterLinkedin", true, nina));
   const skip = h("a", { class: "skip", href: "#main", onclick: (e) => { e.preventDefault(); document.getElementById("main").focus(); } }, "Skip to content");
   const frame = h("div", { class: "frame" + (getArt("frame").src ? "" : " ph"), "aria-hidden": "true" }, art("frame", { fill: true }));
   const fx = h("div", { class: "fx", "aria-hidden": "true" }, art("fxParticles", { fill: true }), art("fxGrain", { fill: true }), art("fxVignette", { fill: true }));
