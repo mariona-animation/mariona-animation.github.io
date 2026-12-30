@@ -56,10 +56,13 @@ function Home() {
 function reelPlayer() {
   const v = h("video", { src: C.CONFIG.showreelVideo, controls: true, autoplay: true, loop: true, playsInline: true });
   v.addEventListener("error", () => v.replaceWith(youtube()), { once: true });
-  return soft(v);
+  v.volume = REEL_VOLUME;
+  return v;
 }
 
-const VOLUME = 0.7; // volum per defecte de tots els vídeos
+const REEL_VOLUME = 0.5;
+const VOLUME = 0.7; // volum dels vídeos de Projects
+const muted = (v) => { v.muted = true; return v; }; // els d'Animation surten sense so
 const soft = (v) => { v.volume = VOLUME; return v; };
 
 function youtube() {
@@ -71,7 +74,7 @@ function youtube() {
   const send = (msg) => f.contentWindow?.postMessage(JSON.stringify(msg), "*");
   f.addEventListener("load", () => [200, 700, 1500].forEach((ms) => setTimeout(() => {
     send({ event: "listening" });
-    send({ event: "command", func: "setVolume", args: [VOLUME * 100] });
+    send({ event: "command", func: "setVolume", args: [REEL_VOLUME * 100] });
   }, ms)));
   return f;
 }
@@ -148,7 +151,7 @@ function compare([before, after]) {
 
 const block3 = (b) => {
   const media = [b.compare && compare(b.compare), b.videos && h("div", { class: b.videos.length > 1 ? "clips" : "" },
-    ...b.videos.map((src) => optional(soft(h("video", { src, controls: true, playsInline: true, preload: "metadata" })))))];
+    ...b.videos.map((src) => optional(muted(h("video", { src, controls: true, playsInline: true, preload: "metadata" })))))];
   return h("section", { class: "part" },
     h("div", { class: "words" }, b.title && h("h2", {}, b.title), b.text && h("p", {}, b.text)),
     (b.compare || b.videos) && h("div", { class: "media" }, ...media));
@@ -161,7 +164,7 @@ function fileSheet(f, i, open) {
   const v = h("video", { src, loop: true, playsInline: true, preload: "metadata" }); v.muted = true;
   const play = () => v.play().catch(() => {}), stop = () => { v.pause(); v.currentTime = 0; };
   return h("button", { class: "file", "aria-label": f.title,
-    style: { ...place(f.id), "--k": C.PAPERS.length - 1 - i, "--rz": `${ROT3[i % ROT3.length]}deg` },
+    style: { zIndex: getArt(f.id).pos.z, "--k": C.PAPERS.length - 1 - i, "--rz": `${ROT3[i % ROT3.length]}deg` },
     onmouseenter: play, onmouseleave: stop, onfocus: play, onblur: stop, onclick: () => open(f) },
     h("span", { class: "win" }, v), art(f.id, { fill: true }), h("span", { class: "tab-text" }, f.title));
 }
@@ -171,13 +174,13 @@ function Animation() {
   const open = (f) => {
     const a = getArt(f.anim);
     openModal({ title: f.title, wide: true, body: h("div", {},
-      a.video && soft(h("video", { class: "main-clip", src: a.video, autoplay: true, loop: true, controls: true, playsInline: true })),
+      a.video && muted(h("video", { class: "main-clip", src: a.video, autoplay: true, loop: true, controls: true, playsInline: true })),
       // sota el vídeo: blocs definits a content.json. Els fitxers que encara no hi són no es mostren.
       h("div", { class: "more" }, ...(f.blocks || []).map(block3))) });
   };
   const files = h("div", { class: "files3d" }, ...C.PAPERS.map((f, i) => fileSheet(f, i, open)));
   return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Animation"),
-    h("div", { class: "scene" }, art("drawerBg"), files, art("drawerFront"),
+    h("div", { class: "scene drawer" }, art("drawerBg"), files, art("drawerFront"),
       h("p", { class: "caption" }, "Rummage through the drawer: hover to peek, click to watch."))) };
 }
 

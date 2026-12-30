@@ -44,6 +44,64 @@
   "PAPERS": [
     {
       "id": "file1",
+      "anim": "anim5",
+      "title": "Here Be Dragons",
+      "blocks": [
+        {
+          "text": "A very big creature for a La Salle · Ramon Llull University collaboration. To make that size believable I studied crocodiles, then borrowed from fish for the wings. My favourite part was the small stuff: the way those wings react to the water."
+        }
+      ]
+    },
+    {
+      "id": "file2",
+      "anim": "anim4",
+      "title": "Kitchen Inspection",
+      "blocks": [
+        {
+          "text": "I can’t lie: this one is my favourite. It’s still very much a work in progress, because time and I aren’t getting along, but I have so much fun with it. Turns out I have the soul of a Looney Tune."
+        },
+        {
+          "title": "Breaking physics, politely",
+          "text": "It’s harder than it looks: the gag has to be impossible and still make sense. It isn’t polished yet, but you can already tell where the laughs go, and I really want to get them right."
+        }
+      ]
+    },
+    {
+      "id": "file3",
+      "anim": "anim3",
+      "title": "Not Fair",
+      "blocks": [
+        {
+          "text": "My second ever acting shot, and I picked a track I couldn’t resist: Brennan Lee Mulligan and Aabria Iyengar in one of their tabletop role-playing campaigns. I love that D&D story and those voices, and I think it shows. When the audio is that good, you work very hard to deserve it."
+        },
+        {
+          "title": "The full sequence",
+          "text": "The first shots still need work (yes, I see them too). The last two? Very close to pure drama.",
+          "videos": [
+            "videos/anim3/sequencia.mp4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file4",
+      "anim": "anim2",
+      "title": "Stigma",
+      "blocks": [
+        {
+          "text": "Stigma is a La Salle project about a mother from an alien civilisation who has to sacrifice her child as part of a ritual. My shot belongs to the birth sequence: all pain and effort, with no cartoon tricks to hide behind. I joined as an animator, and seeing it fully rendered was a treat."
+        },
+        {
+          "title": "Behind the shot",
+          "text": "Leonardo Pereira supervised the animation. These are some of the notes I received.",
+          "videos": [
+            "videos/anim2/feedback1.mp4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file5",
       "anim": "anim1",
       "title": "Panther Chase",
       "blocks": [
@@ -82,64 +140,6 @@
         {
           "title": "What she taught me",
           "text": "Overlap is what makes movement feel alive, and sometimes a stylized idea means rolling up your sleeves and going into the rig. There’s polish left to do, but I had a brilliant time and I still want to finish it."
-        }
-      ]
-    },
-    {
-      "id": "file2",
-      "anim": "anim2",
-      "title": "Stigma",
-      "blocks": [
-        {
-          "text": "Stigma is a La Salle project about a mother from an alien civilisation who has to sacrifice her child as part of a ritual. My shot belongs to the birth sequence: all pain and effort, with no cartoon tricks to hide behind. I joined as an animator, and seeing it fully rendered was a treat."
-        },
-        {
-          "title": "Behind the shot",
-          "text": "Leonardo Pereira supervised the animation. These are some of the notes I received.",
-          "videos": [
-            "videos/anim2/feedback1.mp4"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "file3",
-      "anim": "anim3",
-      "title": "Not Fair",
-      "blocks": [
-        {
-          "text": "My second ever acting shot, and I picked a track I couldn’t resist: Brennan Lee Mulligan and Aabria Iyengar in one of their tabletop role-playing campaigns. I love that D&D story and those voices, and I think it shows. When the audio is that good, you work very hard to deserve it."
-        },
-        {
-          "title": "The full sequence",
-          "text": "The first shots still need work (yes, I see them too). The last two? Very close to pure drama.",
-          "videos": [
-            "videos/anim3/sequencia.mp4"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "file4",
-      "anim": "anim4",
-      "title": "Kitchen Inspection",
-      "blocks": [
-        {
-          "text": "I can’t lie: this one is my favourite. It’s still very much a work in progress, because time and I aren’t getting along, but I have so much fun with it. Turns out I have the soul of a Looney Tune."
-        },
-        {
-          "title": "Breaking physics, politely",
-          "text": "It’s harder than it looks: the gag has to be impossible and still make sense. It isn’t polished yet, but you can already tell where the laughs go, and I really want to get them right."
-        }
-      ]
-    },
-    {
-      "id": "file5",
-      "anim": "anim5",
-      "title": "Here Be Dragons",
-      "blocks": [
-        {
-          "text": "A very big creature for a La Salle · Ramon Llull University collaboration. To make that size believable I studied crocodiles, then borrowed from fish for the wings. My favourite part was the small stuff: the way those wings react to the water."
         }
       ]
     }
