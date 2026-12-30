@@ -19,9 +19,10 @@ function Home() {
   const reel = h("section", { class: "showreel", "aria-label": "Showreel", inert: true },
     h("div", { class: "screen" }, video), layer("showreelFrame", "wood"),
     art("ninaReel", { className: "hanger" }));
-  const welcome = h("button", { class: "welcome", "aria-label": T.sign }, layer("welcome"));
+  const welcome = h("button", { class: "welcome", "aria-label": T.sign }, layer("welcome"), layer("welcomeDark", "dark"));
   const lever = h("button", { class: "lever", "aria-label": T.lever, "aria-pressed": "false" },
-    layer("leverHandle", "handle"), layer("leverBase"));
+    layer("leverHandle", "handle"), layer("leverHandleDark", "handle dark"),
+    layer("leverBase"), layer("leverBaseDark", "dark"));
 
   const set = (lit) => {
     if (lit === root.classList.contains("lit")) return;
@@ -160,12 +161,12 @@ const path = () => (location.hash.replace(/^#/, "") || "/").replace(/\/+$/, "") 
 
 function shell() {
   const view = h("div", { class: "view", id: "view" }, h("div", { id: "main", tabindex: "-1" }));
-  const links = C.NAV.map((n) => h("a", { href: `#${n.to}`, class: "sign", "data-to": n.to }, art(n.art, { fill: true }), h("span", { class: "sr" }, n.label)));
+  const links = C.NAV.map((n) => h("a", { href: `#${n.to}`, class: "sign", "data-to": n.to }, art(n.art, { fill: true }), art(`${n.art}Dark`, { fill: true, className: "dark" }), h("span", { class: "sr" }, n.label)));
   const nina = h("button", { class: "nina", "aria-label": C.HOME.hello,
     onclick: () => { nina.classList.remove("jump"); void nina.offsetWidth; nina.classList.add("jump"); } },
     art("nina", { fill: true }), h("span", { class: "bubble", "aria-hidden": "true" }, C.HOME.hello));
   const poster = (href, label, id, external, extra) => h("div", { class: "item" },
-    h("a", { href, "aria-label": label, ...(external && { target: "_blank", rel: "noopener noreferrer" }) }, art(id, { fill: true })), extra);
+    h("a", { href, "aria-label": label, ...(external && { target: "_blank", rel: "noopener noreferrer" }) }, art(id, { fill: true }), art(`${id}Dark`, { fill: true, className: "dark" })), extra);
   const posters = h("nav", { class: "posters", "aria-label": "Contact links" },
     poster(C.CONFIG.cv, "CV", "posterCv", true),
     poster(`mailto:${C.CONFIG.email}`, "Email", "posterMail"),

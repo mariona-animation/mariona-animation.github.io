@@ -515,5 +515,128 @@
   "color": "transparent",
   "label": "Nina amb el mànec de la palanca",
   "src": "src/img/illustrations/marionetes/marioneta_palanca.webp"
+ },
+ "navHomeDark": {
+  "color": "#8c1d2c",
+  "label": "Cartell de menú «Home» (penja amb cordills del marc de dalt) (sense llum)",
+  "src": "src/img/icons/navHome_fosc.webp",
+  "ref": {
+   "x": 23.6,
+   "y": 0,
+   "w": 7.8,
+   "h": 5.6,
+   "z": 30
+  }
+ },
+ "navAnimationDark": {
+  "color": "#4f8a4b",
+  "label": "Cartell de menú «Animation» (penja amb cordills del marc de dalt) (sense llum)",
+  "src": "src/img/icons/navAnimation_fosc.webp",
+  "ref": {
+   "x": 41.6,
+   "y": 0,
+   "w": 7.8,
+   "h": 5.6,
+   "z": 32
+  }
+ },
+ "navProjectsDark": {
+  "color": "#2b5d9b",
+  "label": "Cartell de menú «Projects» (penja amb cordills del marc de dalt) (sense llum)",
+  "src": "src/img/icons/navProjects_fosc.webp",
+  "ref": {
+   "x": 32.6,
+   "y": 0,
+   "w": 7.8,
+   "h": 5.6,
+   "z": 31
+  }
+ },
+ "navRigDark": {
+  "color": "#c46b2d",
+  "label": "Cartell de menú «Rig & Tools» (penja amb cordills del marc de dalt) (sense llum)",
+  "src": "src/img/icons/navRig_fosc.webp",
+  "ref": {
+   "x": 50.6,
+   "y": 0,
+   "w": 7.8,
+   "h": 5.6,
+   "z": 33
+  }
+ },
+ "navContactDark": {
+  "color": "#4c8c8a",
+  "label": "Cartell de menú «Contact» (penja amb cordills del marc de dalt) (sense llum)",
+  "src": "src/img/icons/navContact_fosc.webp",
+  "ref": {
+   "x": 68.6,
+   "y": 0,
+   "w": 7.8,
+   "h": 5.6,
+   "z": 35
+  }
+ },
+ "navAboutDark": {
+  "color": "#7b4d8f",
+  "label": "Cartell de menú «About» (penja amb cordills del marc de dalt) (sense llum)",
+  "src": "src/img/icons/navAbout_fosc.webp",
+  "ref": {
+   "x": 59.6,
+   "y": 0,
+   "w": 7.8,
+   "h": 5.6,
+   "z": 34
+  }
+ },
+ "posterCvDark": {
+  "color": "#4f8a4b",
+  "label": "Pòster CV (penjat al marc, part inferior) (sense llum)",
+  "src": "src/img/logos/posterCv_fosc.webp",
+  "ref": {
+   "x": 21,
+   "y": 80.2,
+   "w": 7.5,
+   "h": 17.8,
+   "z": 82
+  }
+ },
+ "posterMailDark": {
+  "color": "#b5483a",
+  "label": "Pòster Gmail / correu (penjat al marc, part inferior) (sense llum)",
+  "src": "src/img/logos/posterMail_fosc.webp",
+  "ref": {
+   "x": 13,
+   "y": 80.2,
+   "w": 7.5,
+   "h": 17.8,
+   "z": 81
+  }
+ },
+ "posterLinkedinDark": {
+  "color": "#2b5d9b",
+  "label": "Pòster LinkedIn (penjat al marc, part inferior) (sense llum)",
+  "src": "src/img/logos/posterLinkedin_fosc.webp",
+  "ref": {
+   "x": 5,
+   "y": 80.2,
+   "w": 7.5,
+   "h": 17.8,
+   "z": 80
+  }
+ },
+ "welcomeDark": {
+  "color": "transparent",
+  "label": "Cartell «Welcome to the showreel» (sense llum)",
+  "src": "src/img/illustrations/home/cartell_welcome_fosc.webp"
+ },
+ "leverBaseDark": {
+  "color": "transparent",
+  "label": "Base de la palanca (sense llum)",
+  "src": "src/img/illustrations/home/palanca_base_fosc.webp"
+ },
+ "leverHandleDark": {
+  "color": "transparent",
+  "label": "Nina amb el mànec de la palanca (sense llum)",
+  "src": "src/img/illustrations/marionetes/marioneta_palanca_fosc.webp"
  }
 }
