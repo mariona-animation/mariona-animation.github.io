@@ -1,7 +1,6 @@
-import { setArt, getArt, place, art, h, openModal, setTitle } from "./components.js";
+import { setArt, getArt, art, h, openModal, setTitle } from "./components.js";
 
 const load = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
-const ROT = [-1.4, 0.9, -0.7, 1.2, -0.4]; // rotació lleugera dels fitxers antics
 let C; // content.json
 let opened = false; // les cortines només s'obren la primera vegada que es carrega la web
 
@@ -103,30 +102,41 @@ function clunk(on) {
   } catch { /* sense so */ }
 }
 
+// Estructura comuna: cartell de teatre amb el títol i el contingut a sota
+function page(title, subtitle, ...body) {
+  return { el: h("main", { class: "stage" },
+    h("header", { class: "marquee" }, h("h1", {}, title), h("p", {}, subtitle)), ...body) };
+}
+const tags = (list) => list?.length ? h("ul", { class: "tags" }, ...list.map((t) => h("li", {}, t))) : null;
+const card = (c, cls = "") => h("article", { class: `card ${cls}` },
+  h("h3", { class: "board-title" }, c.title), c.sub && h("p", { class: "sub" }, c.sub), c.text && h("p", {}, c.text), tags(c.tags));
+const block = (title, ...kids) => h("section", {}, h("h2", {}, title), ...kids);
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+
 function Projects() {
   setTitle("Projects");
-  const scene = h("div", { class: "scene" }, art("projectsBg"),
-    ...C.PROJECTS.map((p) => h("button", { class: "slot", style: place(p.id), onclick: () => openModal({ title: p.title, body: h("p", {}, p.text) }) },
-      art(p.id, { fill: true }), h("span", { class: "plate" }, p.title))));
-  return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Projects"), scene) };
+  return page("Projects", "Short films I have worked on",
+    h("div", { class: "grid" }, ...C.PROJECTS.map((p, i) => card(p, i ? "" : "wide"))));
 }
 
-// Perspectiva 3D real: tots els fitxers són plans iguals; els de darrere (k gran) es fan enrere.
-function FileSheet(f, i, open) {
-  const anim = getArt(f.anim);
-  let v;
-  const play = () => v?.play().catch(() => {});
-  const stop = () => { if (v) { v.pause(); v.currentTime = 0; } };
-  const kids = [];
-  if (anim.video) {
-    v = h("video", { src: anim.video, loop: true, playsInline: true, preload: "metadata" }); v.muted = true;
-    kids.push(h("span", { class: "win" }, v));
-  }
-  kids.push(art(f.id, { fill: true }), h("span", { class: "tab-text" }, f.title));
-  return h("button", { class: "file", "aria-label": f.title,
-    style: { ...place(f.id), "--k": C.PAPERS.length - 1 - i, "--rz": `${ROT[i % ROT.length]}deg` },
-    onmouseenter: play, onmouseleave: stop, onfocus: play, onblur: stop, onclick: () => open(f) }, ...kids);
+// Vídeo o imatge que desapareix si el fitxer no existeix
+const optional = (el) => { el.addEventListener("error", () => el.remove(), { once: true }); return el; };
+
+function compare([before, after]) {
+  const top = h("img", { src: after, alt: "After skinning", class: "after" });
+  const box = h("figure", { class: "compare" },
+    h("div", {}, h("img", { src: before, alt: "Before skinning" }), top),
+    h("input", { type: "range", min: 0, max: 100, value: "50", "aria-label": "Blend before and after skinning",
+      oninput: (e) => { top.style.opacity = e.target.value / 100; } }),
+    h("figcaption", {}, h("span", {}, "Before skinning"), h("span", {}, "After skinning")));
+  box.querySelectorAll("img").forEach((i) => i.addEventListener("error", () => box.remove(), { once: true }));
+  return box;
 }
+
+const block3 = (b) => h("section", { class: "part" },
+  b.title && h("h2", {}, b.title), b.text && h("p", {}, b.text), b.compare && compare(b.compare),
+  b.videos && h("div", { class: b.videos.length > 1 ? "clips" : "" },
+    ...b.videos.map((src) => optional(soft(h("video", { src, controls: true, playsInline: true, preload: "metadata" }))))));
 
 function Animation() {
   setTitle("Animation");
@@ -134,49 +144,49 @@ function Animation() {
     const a = getArt(f.anim);
     openModal({ title: f.title, wide: true, body: h("div", {},
       a.video && soft(h("video", { src: a.video, autoplay: true, loop: true, controls: true, playsInline: true })),
-      // sota el vídeo: explicació i més vídeos (s'editen a content.json)
-      h("div", { class: "more" }, f.text && h("p", {}, f.text),
-        ...(f.extra || []).map((x) => h("section", {},
-          x.title && h("h2", {}, x.title),
-          x.video && soft(h("video", { src: x.video, controls: true, playsInline: true, preload: "metadata" })),
-          x.text && h("p", {}, x.text))))) });
+      // sota el vídeo: blocs definits a content.json. Els fitxers que encara no hi són no es mostren.
+      h("div", { class: "more" }, ...(f.blocks || []).map(block3))) });
   };
-  const files = h("div", { class: "files3d" }, ...C.PAPERS.map((f, i) => FileSheet(f, i, open)));
-  return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Animation"),
-    h("div", { class: "scene" }, art("drawerBg"), files, art("drawerFront"))) };
+  const tiles = C.PAPERS.map((f) => {
+    const v = h("video", { src: getArt(f.anim).video, loop: true, playsInline: true, preload: "metadata" }); v.muted = true;
+    const play = () => v.play().catch(() => {}), stop = () => v.pause();
+    return h("button", { class: "card tile", onclick: () => open(f), onmouseenter: play, onmouseleave: stop, onfocus: play, onblur: stop },
+      v, h("span", { class: "board-title" }, f.title));
+  });
+  return page("Animation", "Hover to preview, click to watch", h("div", { class: "grid" }, ...tiles));
 }
 
 function RigTools() {
   setTitle("Rig & Tools");
-  const board = (key, boardId, label) => h("button", { class: "board", style: place(boardId),
-    onclick: () => openModal({ title: C.BOARDS[key].title, body: h("p", {}, C.BOARDS[key].text) }) },
-    art(boardId, { fill: true }), h("span", { class: "sr" }, label));
-  return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Rig & Tools"),
-    h("div", { class: "scene" }, art("workshopBg"), board("rigs", "boardRigs", "Open Rigs"), board("tools", "boardTools", "Open Anim Tools"))) };
+  return page("Rig & Tools", "Rigging and scripting", h("div", { class: "grid two" }, ...C.RIG.map((c) => card(c))));
 }
 
 function About() {
   setTitle("About");
-  const n = (cls, id, title, text) => h("section", { class: `notice ${cls}` }, art(id), h("h2", {}, title), text && h("p", {}, text));
-  return { el: h("main", { class: "wrap about" }, h("h1", { class: "sr" }, "About"), art("aboutPuppeteer", { className: "puppeteer" }),
-    h("div", { class: "notices" },
-      n("n1", "aboutPhoto", "Mariona"),
-      n("n2", "aboutBio", "Who I am", "Placeholder: a short presentation goes here."),
-      n("n3", "aboutExp", "Experience", "Placeholder: studios, projects, years."),
-      n("n4", "aboutSkills", "Skills", "Placeholder: software and tools.")),
-    h("p", { class: "credit" }, C.CONFIG.credit)) };
+  const A = C.ABOUT;
+  return page("About me", A.role,
+    h("div", { class: "intro" },
+      h("img", { class: "photo", src: "src/img/about/mariona.webp", alt: "Mariona holding a clapperboard on set" }),
+      h("div", { class: "card" }, h("h2", {}, "Mariona Molera"), h("p", {}, A.profile), h("p", { class: "sub" }, A.place),
+        h("p", { class: "actions" }, h("a", { class: "sign-btn", href: C.CONFIG.cv, ...ext }, "View my CV"), h("a", { class: "sign-btn", href: "#/contact" }, "Contact me")))),
+    block("Work experience", h("div", { class: "grid two" }, ...A.experience.map((c) => card(c)))),
+    block("Education", ...A.education.map((c) => card(c))),
+    block("Animation skills", tags(C.SKILLS)),
+    block("Awards at La Salle", tags(A.awards)));
 }
 
 function Contact() {
   setTitle("Contact");
   const { email, linkedin, cv } = C.CONFIG;
-  const ext = { target: "_blank", rel: "noopener noreferrer" };
-  return { el: h("main", { class: "wrap contact" }, h("h1", { class: "sr" }, "Contact"),
-    h("div", { class: "door" }, art("door", { fill: true })),
-    h("div", { class: "plaque" }, h("h2", {}, "Knock knock"), h("ul", {},
-      h("li", {}, h("a", { href: mailLink(), ...ext }, email)),
-      h("li", {}, h("a", { href: linkedin, ...ext }, "LinkedIn")),
-      h("li", {}, h("a", { href: cv, ...ext }, "Download my CV"))))) };
+  const copy = h("button", { class: "sign-btn", onclick: async () => {
+    try { await navigator.clipboard.writeText(email); copy.textContent = "Email copied"; }
+    catch { copy.textContent = email; }
+  } }, "Copy email");
+  return page("Contact", "Open to work and open to relocate",
+    h("div", { class: "card contact-card" }, h("h2", {}, "Let’s make something move"),
+      h("p", {}, "Based in Barcelona. I speak English, Catalan and Spanish."), h("p", { class: "mail" }, email),
+      h("p", { class: "actions" }, h("a", { class: "sign-btn", href: mailLink(), ...ext }, "Write me"), copy,
+        h("a", { class: "sign-btn", href: linkedin, ...ext }, "LinkedIn"), h("a", { class: "sign-btn", href: cv, ...ext }, "CV"))));
 }
 
 function NotFound() {
