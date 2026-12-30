@@ -5,7 +5,7 @@
   .sign { --nav-w: 14vw; --y: 0px; }
   .sign.active { --y: 14px; }
   .welcome { --w: 88cqw; }
-  .showreel { --w: 112cqw; }
+  .showreel, .lit .showreel { --w: 112cqw; }
   .lever { --w: 42cqw; }
   .posters { --poster-w: 17vw; right: 1%; gap: 0; }
   .about { grid-template-columns: 1fr; }

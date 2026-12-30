@@ -1,0 +1,7 @@
+Els vídeos de la web van aquí. Per canviar-ne un, substitueix el fitxer amb EXACTAMENT el mateix nom i fes Commit + Push.
+
+  showreel.mp4              la reel de la Home
+  anim1.mp4 ... anim5.mp4   els 5 vídeos de la pàgina Animation
+
+Format: MP4 (H.264 + àudio AAC), 1920x1080.
+Mida: millor menys de 50 MB; GitHub no accepta fitxers de més de 100 MB.

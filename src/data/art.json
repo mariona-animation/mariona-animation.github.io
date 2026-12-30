@@ -367,7 +367,7 @@
  "anim1": {
   "color": "#333333",
   "label": "Vídeo de l'animació personal 1",
-  "video": "src/video/anim1.mp4",
+  "video": "videos/anim1.mp4",
   "pos": {
    "x": 26.5,
    "y": 40,
@@ -379,7 +379,7 @@
  "anim2": {
   "color": "#333333",
   "label": "Vídeo de l'animació personal 2",
-  "video": "src/video/anim2.mp4",
+  "video": "videos/anim2.mp4",
   "pos": {
    "x": 26.5,
    "y": 40,
@@ -391,7 +391,7 @@
  "anim3": {
   "color": "#333333",
   "label": "Vídeo de l'animació personal 3",
-  "video": "src/video/anim3.mp4",
+  "video": "videos/anim3.mp4",
   "pos": {
    "x": 26.5,
    "y": 40,
@@ -403,7 +403,7 @@
  "anim4": {
   "color": "#333333",
   "label": "Vídeo de l'animació personal 4",
-  "video": "src/video/anim4.mp4",
+  "video": "videos/anim4.mp4",
   "pos": {
    "x": 26.5,
    "y": 40,
@@ -415,7 +415,7 @@
  "anim5": {
   "color": "#333333",
   "label": "Vídeo de l'animació personal 5",
-  "video": "src/video/anim5.mp4",
+  "video": "videos/anim5.mp4",
   "pos": {
    "x": 26.5,
    "y": 40,

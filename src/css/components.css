@@ -68,7 +68,7 @@ body:has(.home.lit) .fx > .art:first-child { opacity: .12; }
 
 /* Marc amb el vídeo: amagat a dalt, cau en encendre */
 .showreel { --w: min(68cqw, 94cqh); position: absolute; z-index: 4; width: var(--w); aspect-ratio: 1576 / 1405; left: calc(50cqw - var(--w) / 2); top: calc(53cqh - var(--w) * .57); translate: 0 -130cqh; visibility: hidden; transition: translate .8s cubic-bezier(.3, 1.2, .5, 1), visibility 0s .8s; }
-.lit .showreel { translate: 0 0; visibility: visible; transition: translate .9s cubic-bezier(.3, 1.3, .5, 1) .35s, visibility 0s; }
+.lit .showreel { --w: min(96cqw, 128cqh); top: calc(53cqh - var(--w) * .545); translate: 0 0; visibility: visible; transition: translate .9s cubic-bezier(.3, 1.3, .5, 1) .35s, visibility 0s; }
 .showreel::before, .showreel::after { content: ""; position: absolute; bottom: calc(100% - 1px); width: .75%; height: 100cqh; background: #5a2f1f; border-inline: 2px solid #1c0d09; }
 .showreel::before { left: 10.4%; }
 .showreel::after { left: 90.1%; }
@@ -76,7 +76,7 @@ body:has(.home.lit) .fx > .art:first-child { opacity: .12; }
 .showreel .wood img { object-fit: contain; }
 .screen { position: absolute; left: 6.5%; top: 27%; width: 87%; height: 69%; z-index: 1; background: #000; }
 .screen-video { position: absolute; inset: 0; display: grid; place-items: center; }
-.screen-video iframe { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; border: 0; opacity: 0; animation: appear .6s .9s forwards; }
+.screen-video :is(video, iframe) { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; border: 0; opacity: 0; animation: appear .6s .9s forwards; }
 @keyframes appear { to { opacity: 1; } }
 
 /* Palanca: la «màquina» de la showreel */
@@ -85,7 +85,9 @@ body:has(.home.lit) .fx > .art:first-child { opacity: .12; }
 .lever .handle { transform-origin: 47.8% 58.1%; rotate: 0deg; transition: rotate .45s cubic-bezier(.4, 1.8, .5, 1); animation: tug 2.4s ease-in-out infinite; }
 .home:not(.lit) .lever:hover .handle { animation: none; rotate: 7deg; }
 .lit .lever .handle { animation: none; rotate: 27deg; }
-.lit .lever { scale: .7; }
+.lit .lever { scale: .45; }
+/* mentre es mira el vídeo, els cartells del menú s'enretiren */
+body:has(.home.lit) .sign:not(:hover, :focus-visible) { --y: calc(var(--nav-w) * -.36); }
 @keyframes tug { 0%, 55%, 100% { rotate: 0deg; } 65% { rotate: 9deg; } 75% { rotate: -2deg; } 85% { rotate: 6deg; } }
 .lever .halo { position: absolute; left: -30%; right: -20%; top: -8%; bottom: -10%; background: radial-gradient(closest-side, rgba(255,196,84,.85), rgba(255,150,40,.35) 55%, transparent); animation: pulse 1.6s ease-in-out infinite; }
 .lit .lever .halo { animation: none; opacity: .3; }

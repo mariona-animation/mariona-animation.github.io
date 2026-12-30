@@ -31,9 +31,7 @@ function Home() {
     clunk(lit);
     lever.setAttribute("aria-pressed", String(lit));
     reel.inert = !lit; welcome.inert = lit;
-    video.replaceChildren(...(lit ? [h("iframe", { title: "Mariona Molera showreel", allowFullscreen: true,
-      src: `https://www.youtube-nocookie.com/embed/${C.CONFIG.showreelId}?autoplay=1&rel=0&playsinline=1`,
-      allow: "autoplay; encrypted-media; picture-in-picture; fullscreen" })] : []));
+    video.replaceChildren(...(lit ? [reelPlayer()] : []));
   };
   lever.addEventListener("click", () => set(!root.classList.contains("lit")));
   welcome.addEventListener("click", () => { set(true); lever.focus({ preventScroll: true }); });
@@ -57,6 +55,15 @@ function Home() {
     el: h("main", {}, h("h1", { class: "sr" }, "Mariona Molera — Animation and rigging"), root),
     destroy: () => window.removeEventListener("keydown", onKey),
   };
+}
+
+// La showreel és el fitxer videos/showreel.mp4. Si no hi és, es fa servir el vídeo de YouTube.
+function reelPlayer() {
+  const v = h("video", { src: C.CONFIG.showreelVideo, controls: true, autoplay: true, playsInline: true });
+  v.addEventListener("error", () => v.replaceWith(h("iframe", { title: "Mariona Molera showreel", allowFullscreen: true,
+    src: `https://www.youtube-nocookie.com/embed/${C.CONFIG.showreelId}?autoplay=1&rel=0&playsinline=1`,
+    allow: "autoplay; encrypted-media; picture-in-picture; fullscreen" })), { once: true });
+  return v;
 }
 
 // Soroll d'interruptor, generat pel navegador (no cal cap fitxer d'àudio)
