@@ -70,7 +70,9 @@ export function art(id, { className = "", style, fill, children = [] } = {}) {
 export function openModal({ title, wide, body }) {
   const dlg = h("dialog", { class: wide ? "wide" : "" });
   const close = () => dlg.open && dlg.close();
-  dlg.append(h("article", {}, h("h2", {}, title || ""), body, h("button", { class: "btn", autofocus: true, onclick: close }, "Close")));
+  const btn = h("button", { class: "btn", autofocus: true, onclick: close }, "Close");
+  const head = h("h2", {}, title || "");
+  dlg.append(h("article", {}, ...(wide ? [btn, head, body] : [head, body, btn])));
   dlg.addEventListener("click", (e) => e.target === dlg && close());
   dlg.addEventListener("close", () => dlg.remove());
   document.body.append(dlg);

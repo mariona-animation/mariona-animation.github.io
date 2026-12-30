@@ -56,31 +56,36 @@
       "id": "file1",
       "anim": "anim1",
       "title": "Personal piece 1",
-      "text": ""
+      "text": "Notes about this piece coming soon.",
+      "extra": []
     },
     {
       "id": "file2",
       "anim": "anim2",
       "title": "Personal piece 2",
-      "text": ""
+      "text": "Notes about this piece coming soon.",
+      "extra": []
     },
     {
       "id": "file3",
       "anim": "anim3",
       "title": "Personal piece 3",
-      "text": ""
+      "text": "Notes about this piece coming soon.",
+      "extra": []
     },
     {
       "id": "file4",
       "anim": "anim4",
       "title": "Personal piece 4",
-      "text": ""
+      "text": "Notes about this piece coming soon.",
+      "extra": []
     },
     {
       "id": "file5",
       "anim": "anim5",
       "title": "Personal piece 5",
-      "text": ""
+      "text": "Notes about this piece coming soon.",
+      "extra": []
     }
   ],
   "PROJECTS": [

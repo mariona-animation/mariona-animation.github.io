@@ -56,25 +56,50 @@ function Home() {
 // La showreel és el fitxer videos/showreel.mp4. Si no hi és, es fa servir el vídeo de YouTube.
 function reelPlayer() {
   const v = h("video", { src: C.CONFIG.showreelVideo, controls: true, autoplay: true, loop: true, playsInline: true });
-  v.addEventListener("error", () => v.replaceWith(h("iframe", { title: "Mariona Molera showreel", allowFullscreen: true,
-    src: `https://www.youtube-nocookie.com/embed/${C.CONFIG.showreelId}?autoplay=1&rel=0&playsinline=1&loop=1&playlist=${C.CONFIG.showreelId}`,
-    allow: "autoplay; encrypted-media; picture-in-picture; fullscreen" })), { once: true });
-  return v;
+  v.addEventListener("error", () => v.replaceWith(youtube()), { once: true });
+  return soft(v);
 }
 
-// Soroll d'interruptor, generat pel navegador (no cal cap fitxer d'àudio)
+const VOLUME = 0.7; // volum per defecte de tots els vídeos
+const soft = (v) => { v.volume = VOLUME; return v; };
+
+function youtube() {
+  const id = C.CONFIG.showreelId;
+  const f = h("iframe", { title: "Mariona Molera showreel", allowFullscreen: true,
+    src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&loop=1&playlist=${id}&enablejsapi=1`,
+    allow: "autoplay; encrypted-media; picture-in-picture; fullscreen" });
+  // YouTube només accepta el volum per missatge, quan el reproductor ja està a punt
+  const send = (msg) => f.contentWindow?.postMessage(JSON.stringify(msg), "*");
+  f.addEventListener("load", () => [200, 700, 1500].forEach((ms) => setTimeout(() => {
+    send({ event: "listening" });
+    send({ event: "command", func: "setVolume", args: [VOLUME * 100] });
+  }, ms)));
+  return f;
+}
+
+// Soroll d'engranatges «cruc cruc cruc», generat pel navegador (no cal cap fitxer d'àudio)
 let audio;
 function clunk(on) {
   try {
     audio ||= new AudioContext();
-    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
-    o.type = "square";
-    o.frequency.setValueAtTime(on ? 180 : 120, t);
-    o.frequency.exponentialRampToValueAtTime(40, t + .09);
-    g.gain.setValueAtTime(.18, t);
-    g.gain.exponentialRampToValueAtTime(.001, t + .12);
-    o.connect(g).connect(audio.destination);
-    o.start(t); o.stop(t + .13);
+    audio.resume();
+    const t0 = audio.currentTime;
+    // una dent: fregada metàl·lica (soroll filtrat) + cop greu
+    const tooth = (t, pitch, vol) => {
+      const n = Math.floor(audio.sampleRate * .05);
+      const buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 4;
+      const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+      src.buffer = buf; f.type = "bandpass"; f.frequency.value = pitch; f.Q.value = 2.5; g.gain.value = vol;
+      src.connect(f).connect(g).connect(audio.destination); src.start(t);
+      const o = audio.createOscillator(), og = audio.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(pitch / 9, t); o.frequency.exponentialRampToValueAtTime(50, t + .06);
+      og.gain.setValueAtTime(vol * .3, t); og.gain.exponentialRampToValueAtTime(.001, t + .07);
+      o.connect(og).connect(audio.destination); o.start(t); o.stop(t + .08);
+    };
+    for (let i = 0; i < 6; i++) tooth(t0 + i * .085, 1100 + (on ? i : 5 - i) * 110, .7);
+    tooth(t0 + .55, 600, 1.1); // encaix final
   } catch { /* sense so */ }
 }
 
@@ -108,8 +133,13 @@ function Animation() {
   const open = (f) => {
     const a = getArt(f.anim);
     openModal({ title: f.title, wide: true, body: h("div", {},
-      a.video && h("video", { src: a.video, autoplay: true, loop: true, controls: true, playsInline: true }),
-      f.text && h("p", {}, f.text)) });
+      a.video && soft(h("video", { src: a.video, autoplay: true, loop: true, controls: true, playsInline: true })),
+      // sota el vídeo: explicació i més vídeos (s'editen a content.json)
+      h("div", { class: "more" }, f.text && h("p", {}, f.text),
+        ...(f.extra || []).map((x) => h("section", {},
+          x.title && h("h2", {}, x.title),
+          x.video && soft(h("video", { src: x.video, controls: true, playsInline: true, preload: "metadata" })),
+          x.text && h("p", {}, x.text))))) });
   };
   const files = h("div", { class: "files3d" }, ...C.PAPERS.map((f, i) => FileSheet(f, i, open)));
   return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Animation"),
@@ -144,7 +174,7 @@ function Contact() {
   return { el: h("main", { class: "wrap contact" }, h("h1", { class: "sr" }, "Contact"),
     h("div", { class: "door" }, art("door", { fill: true })),
     h("div", { class: "plaque" }, h("h2", {}, "Knock knock"), h("ul", {},
-      h("li", {}, h("a", { href: `mailto:${email}` }, email)),
+      h("li", {}, h("a", { href: mailLink(), ...ext }, email)),
       h("li", {}, h("a", { href: linkedin, ...ext }, "LinkedIn")),
       h("li", {}, h("a", { href: cv, ...ext }, "Download my CV"))))) };
 }
@@ -153,6 +183,10 @@ function NotFound() {
   setTitle("Page not found");
   return { el: h("main", { class: "plain" }, h("h1", {}, "Page not found"), h("a", { href: "#/" }, "Back to the stage")) };
 }
+
+// A l'ordinador obre un correu nou a Gmail (mailto no fa res si no hi ha programa de correu); al mòbil, l'app de correu
+const mailLink = () => matchMedia("(pointer: coarse)").matches ? `mailto:${C.CONFIG.email}`
+  : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(C.CONFIG.email)}`;
 
 const ROUTES = { "/": Home, "/projects": Projects, "/animation": Animation, "/rig-tools": RigTools, "/about": About, "/contact": Contact };
 
@@ -169,11 +203,11 @@ function shell() {
     h("a", { href, "aria-label": label, ...(external && { target: "_blank", rel: "noopener noreferrer" }) }, art(id, { fill: true }), art(`${id}Dark`, { fill: true, className: "dark" })), extra);
   const posters = h("nav", { class: "posters", "aria-label": "Contact links" },
     poster(C.CONFIG.cv, "CV", "posterCv", true),
-    poster(`mailto:${C.CONFIG.email}`, "Email", "posterMail"),
+    poster(mailLink(), "Email", "posterMail", mailLink().startsWith("https")),
     poster(C.CONFIG.linkedin, "LinkedIn", "posterLinkedin", true, nina));
   const skip = h("a", { class: "skip", href: "#main", onclick: (e) => { e.preventDefault(); document.getElementById("main").focus(); } }, "Skip to content");
   const frame = h("div", { class: "frame" + (getArt("frame").src ? "" : " ph"), "aria-hidden": "true" }, art("frame", { fill: true }));
-  const fx = h("div", { class: "fx", "aria-hidden": "true" }, art("fxParticles", { fill: true }), art("fxGrain", { fill: true }), art("fxVignette", { fill: true }));
+  const fx = h("div", { class: "fx", "aria-hidden": "true" }, art("fxParticles", { fill: true }), art("fxVignette", { fill: true }));
   document.getElementById("app").replaceChildren(skip,
     h("div", { class: "inner" }, view,
       h("header", { class: "bar" }, h("a", { href: "#/", class: "brand" }, "Mariona Molera"), h("nav", { "aria-label": "Main" }, ...links)), posters),
