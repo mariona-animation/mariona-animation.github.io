@@ -48,26 +48,22 @@
       "title": "Panther Chase",
       "blocks": [
         {
-          "text": "This exercise is all about overlap, from the vine to the panther’s tail. The hardest part was making the panther’s zigzag feel sinuous, and that S-shaped motion ended up making the whole animation quite hypnotic. I made it for the Animation IV elective. Sadly I couldn’t give the human the time they deserved, or polish everything, but once I snap out of the hypnosis and find a moment to focus, it isn’t far from finished. Many of the remaining issues are about silhouette, and it has honestly been a real challenge."
+          "text": "A panther, a vine and a generous amount of overlap: everything here has to drag and follow through, right down to the tip of the tail. The trickiest part was her zigzag. Getting that S shape to feel sinuous turned the shot into something hypnotic, and I may have stared at it longer than necessary. I made it for the Animation IV elective. The human still deserves more love and I have a few silhouettes left to fight, but it’s closer to the finish line than it looks."
         },
         {
-          "title": "Skinning",
-          "text": "The panther rig started from a very realistic base and didn’t allow the pushed poses a stylized animation needs, so I went in and reworked the skinning. When I find the time I’d love to learn the animation fixes everyone talks about. I’ve never tried them, and this exercise would be a great place to start."
-        },
-        {
+          "title": "Teaching a realistic cat cartoon tricks",
+          "text": "The panther rig was built to be very realistic, and realistic panthers don’t do pushed poses. So I went in and reworked the skinning until she could stretch the way the shot needed. Next on my wish list: those animation fixes everyone keeps talking about. This shot is the perfect excuse to learn them.",
           "videos": [
             "videos/anim1/skinning.mp4"
-          ]
-        },
-        {
+          ],
           "compare": [
             "videos/anim1/skin_abans.jpg",
             "videos/anim1/skin_despres.jpg"
           ]
         },
         {
-          "title": "Mentor notes",
-          "text": "None of this progress would have been possible without my mentor, Sergi Espada, who guided me from layout to polish. Here is a sample of his notes. I’m very grateful for his dedication: I learned so much about overlap, weight and appeal.",
+          "title": "Notes from my mentor",
+          "text": "Sergi Espada stayed with this shot all the way from layout to polish. Here are some of his notes. He taught me so much about overlap, weight and appeal, and I’m really grateful for every one of them.",
           "videos": [
             "videos/anim1/feedback1.mp4",
             "videos/anim1/feedback2.mp4",
@@ -77,17 +73,15 @@
           ]
         },
         {
-          "title": "What comes next",
-          "text": "This shot belongs to a longer sequence showing the whole battle, still in layout. It’s clearly inspired by the fights in Arcane, with their slow motion and the poses held just before the final attack. I can’t wait to animate the moment they collide and the panther is sent bouncing off the wall. I hope to bring an update soon."
-        },
-        {
+          "title": "The fight isn’t over",
+          "text": "This is one moment of a longer battle, still in layout. Think Arcane: slow motion, and poses held for one extra beat before the final blow. I’m dying to animate the crash, when the panther gets sent bouncing off the wall. Update coming soon.",
           "videos": [
             "videos/anim1/sequencia.mp4"
           ]
         },
         {
-          "title": "Conclusions",
-          "text": "This panther taught me that overlap is what gives movement its life, and that a stylized idea sometimes means stepping into the rig to make it possible. There is still polish to do, on the human and on the silhouettes, but I had a wonderful time with it and I’m itching to finish it."
+          "title": "What she taught me",
+          "text": "Overlap is what makes movement feel alive, and sometimes a stylized idea means rolling up your sleeves and going into the rig. There’s polish left to do, but I had a brilliant time and I still want to finish it."
         }
       ]
     },
@@ -97,11 +91,11 @@
       "title": "Stigma",
       "blocks": [
         {
-          "text": "A shot from Stigma, a La Salle project about a mother from an alien civilisation who must sacrifice her child as part of a ritual. It belongs to the sequence of her suffering during childbirth. I collaborated as an animator, and the final render looks spectacular."
+          "text": "Stigma is a La Salle project about a mother from an alien civilisation who has to sacrifice her child as part of a ritual. My shot belongs to the birth sequence: all pain and effort, with no cartoon tricks to hide behind. I joined as an animator, and seeing it fully rendered was a treat."
         },
         {
-          "title": "Feedback",
-          "text": "The animation was supervised by Leonardo Pereira. Here are some of the notes I received.",
+          "title": "Behind the shot",
+          "text": "Leonardo Pereira supervised the animation. These are some of the notes I received.",
           "videos": [
             "videos/anim2/feedback1.mp4"
           ]
@@ -111,14 +105,14 @@
     {
       "id": "file3",
       "anim": "anim3",
-      "title": "My First Acting Shot",
+      "title": "Not Fair",
       "blocks": [
         {
-          "text": "Curiously, this was my very first acting piece. The audio comes from a tabletop role-playing campaign with Brennan Lee Mulligan and Aabria Iyengar. It is an excellent track, and although this was only my second contact with an acting shot, my love for the D&D campaign and their voices led to a pretty good result."
+          "text": "My second ever acting shot, and I picked a track I couldn’t resist: Brennan Lee Mulligan and Aabria Iyengar in one of their tabletop role-playing campaigns. I love that D&D story and those voices, and I think it shows. When the audio is that good, you work very hard to deserve it."
         },
         {
           "title": "The full sequence",
-          "text": "I’m not fully happy with the first shots yet, but the last two are very close to pure drama.",
+          "text": "The first shots still need work (yes, I see them too). The last two? Very close to pure drama.",
           "videos": [
             "videos/anim3/sequencia.mp4"
           ]
@@ -128,13 +122,14 @@
     {
       "id": "file4",
       "anim": "anim4",
-      "title": "Looney Gag",
+      "title": "Kitchen Inspection",
       "blocks": [
         {
-          "text": "I can’t lie: this is my favourite project. I haven’t been able to give it much time and it is very much a work in progress, but once it’s finished it’s going to be great. I have so much fun with it; I really have the soul of a Looney Tune."
+          "text": "I can’t lie: this one is my favourite. It’s still very much a work in progress, because time and I aren’t getting along, but I have so much fun with it. Turns out I have the soul of a Looney Tune."
         },
         {
-          "text": "It is also exhausting for the imagination to work out how to break physics while still making sense. The result isn’t polished yet, but I think the comedic potential shows, and with how much I want to get it right, it’s going to be fantastic."
+          "title": "Breaking physics, politely",
+          "text": "It’s harder than it looks: the gag has to be impossible and still make sense. It isn’t polished yet, but you can already tell where the laughs go, and I really want to get them right."
         }
       ]
     },
@@ -144,7 +139,7 @@
       "title": "Here Be Dragons",
       "blocks": [
         {
-          "text": "I animated this as a collaboration on Here Be Dragons, a La Salle · Ramon Llull University project. Animating a creature of this size was a real challenge. I studied videos of crocodiles and mixed them with fish references for the wings. The details of the wings reacting to the water were the most fun part."
+          "text": "A very big creature for a La Salle · Ramon Llull University collaboration. To make that size believable I studied crocodiles, then borrowed from fish for the wings. My favourite part was the small stuff: the way those wings react to the water."
         }
       ]
     }
@@ -153,43 +148,35 @@
     {
       "title": "ENCORE",
       "sub": "3D short film · Sep 2025 – present",
-      "text": "Complex dramatic shots and a saxophone performance timed to the music, two main character rigs plus prop and crowd rigs, and the team’s planning, script and storyboard.",
+      "text": "Our short film, and my biggest juggling act. I lead animation and rigging: dramatic acting shots, a saxophone performance that has to land on the music, two main character rigs plus props and crowds. I also keep the production on track and work on script and storyboard. Many hats, all of them loved.",
       "tags": [
         "Animation Lead",
         "Rigging Lead",
         "Production Coordinator",
         "Narrative & Visual Director"
-      ]
+      ],
+      "video": "videos/projects/encore.mp4"
     },
     {
       "title": "Sprouts",
       "sub": "Short film · 3D Animator",
-      "text": "",
-      "tags": []
-    },
-    {
-      "title": "Escamas",
-      "sub": "Short film · 3D Animator",
-      "text": "",
-      "tags": []
+      "text": "I animated the first shot of the trailer: a very cute ladybug just starting to fly.",
+      "tags": [],
+      "video": "videos/projects/sprouts.mp4"
     },
     {
       "title": "Stigma",
       "sub": "Short film · 3D Animator",
-      "text": "",
-      "tags": []
-    },
-    {
-      "title": "Crimson’s End",
-      "sub": "Short film · 3D Animator",
-      "text": "",
-      "tags": []
+      "text": "A La Salle short about a mother from an alien civilisation forced to sacrifice her child in a ritual. I animated on the birth sequence, a long way from squash and stretch.",
+      "tags": [],
+      "video": "videos/projects/stigma.mp4"
     },
     {
       "title": "Here Be Dragons",
       "sub": "Short film · 3D Animator",
-      "text": "",
-      "tags": []
+      "text": "A La Salle · Ramon Llull collaboration where I got to animate a very large creature. Research involved plenty of crocodiles and some fish.",
+      "tags": [],
+      "video": "videos/projects/here_be_dragons.mp4"
     }
   ],
   "HOME": {
@@ -200,18 +187,22 @@
   "ABOUT": {
     "role": "3D Animator · Rigging & Scripting",
     "place": "Barcelona · Open to relocate · English, Catalan, Spanish",
-    "profile": "3D animator who loves bringing a little magic to every character. Stylized and cartoon at heart, with strong posing and a storyteller’s eye for layout. I make every gag land with comic timing, squash and stretch and arcs that flow. I know rigging and Python well enough to troubleshoot, build tools or rig a character from scratch. Kind to work with, open to feedback and reliable with deadlines.",
+    "profile": [
+      "I’m a 3D animator with a cartoon heart. Give me a strong pose, a well-timed gag and a bit of squash and stretch, and I’m a very happy person. I like layout too: deciding where the camera stands so the joke, or the heartbreak, really lands.",
+      "I also like knowing what’s going on inside the puppet. I rig and I write Python, so when a control won’t do what the shot needs, I can open it up and fix it, build a tool for it, or rig the character from scratch.",
+      "As a teammate: I ask for feedback and actually use it, I take deadlines seriously, and I’m kind while doing both."
+    ],
     "experience": [
       {
         "title": "Animation Assistant",
         "sub": "La Salle · Ramon Llull University · Sep 2026 – present",
-        "text": "Guiding students through their shots with clear, kind feedback, making sure the 12 principles of animation stick.",
+        "text": "I help students untangle their shots, with notes that are clear, kind and very attached to the 12 principles.",
         "tags": []
       },
       {
         "title": "Junior Animator",
         "sub": "Highball Animation · Jun – Sep 2024",
-        "text": "Advanced body mechanics that work in 360° for a videogame in Blender, with weekly one-to-one coaching on weight, personality and polish.",
+        "text": "Videogame animation in Blender: body mechanics that had to hold up from every angle, plus a weekly one-to-one on weight, personality and polish.",
         "tags": []
       }
     ],
@@ -219,7 +210,7 @@
       {
         "title": "Animation and VFX Degree",
         "sub": "La Salle · Ramon Llull University · Sep 2023 – present",
-        "text": "",
+        "text": "Where I found out I can spend a whole afternoon on one tail and enjoy it.",
         "tags": []
       }
     ],
@@ -227,45 +218,77 @@
       "Animation Award · Year 2",
       "Animation Award · Year 1",
       "Rookie Short Award · Year 1"
+    ],
+    "headline": "Hi, I’m Mariona. I make characters do things they probably shouldn’t.",
+    "craft": [
+      {
+        "title": "On stage: animation",
+        "tags": [
+          "Cartoon & stylized appeal",
+          "Advanced body mechanics",
+          "Acting, facial & lip sync",
+          "Creature animation",
+          "Layout & cinematography",
+          "Visual storytelling"
+        ]
+      },
+      {
+        "title": "Backstage: rigging & scripts",
+        "tags": [
+          "Character, prop & crowd rigs",
+          "mGear",
+          "Skinning",
+          "Facial autorig",
+          "Python tools",
+          "Rig troubleshooting",
+          "Maya",
+          "Blender",
+          "Houdini"
+        ]
+      }
     ]
   },
   "RIG": [
     {
       "title": "Character rigging",
       "sub": "mGear",
-      "text": "Character, prop and crowd rigs with custom build steps.",
+      "text": "Characters, props and crowds in mGear, with custom build steps so that rebuilding a rig is never a tragedy.",
       "tags": [
         "Maya",
-        "mGear",
-        "Unreal"
-      ]
+        "mGear"
+      ],
+      "soon": "Breakdown and examples coming soon."
     },
     {
       "title": "Facial autorig",
       "sub": "Python",
-      "text": "A Python facial autorig, built for ENCORE.",
+      "text": "A Python autorig for faces, built for ENCORE. Less repetitive setup, more acting.",
       "tags": [
         "Python",
         "Maya"
-      ]
+      ],
+      "soon": "Breakdown and examples coming soon."
     },
     {
       "title": "Animation tools",
       "sub": "Scripting",
-      "text": "Tools and scripts that speed up animation and solve rig problems.",
+      "text": "Scripts for the things animators shouldn’t have to do by hand, and for rig problems that love to appear mid-shot.",
       "tags": [
+        "Maya",
         "Python"
-      ]
+      ],
+      "soon": "Breakdown and examples coming soon."
     },
     {
       "title": "Pipeline",
       "sub": "From rig to shot",
-      "text": "Full pipeline knowledge and rig-aware animation.",
+      "text": "I know the road from rig to shot, so I animate with the rig in mind and can tell where things broke.",
       "tags": [
         "Maya",
         "Blender",
         "Houdini"
-      ]
+      ],
+      "soon": "Breakdown and examples coming soon."
     }
   ],
   "SKILLS": [
@@ -275,5 +298,13 @@
     "Creature animation",
     "Layout & cinematography",
     "Visual storytelling"
-  ]
+  ],
+  "CONTACT": {
+    "subtitle": "Open to work, suitcase ready",
+    "headline": "Got a character that needs to move?",
+    "text": "Tell me about your project, your creature or your impossible gag. I’m currently in Barcelona and open to relocate anywhere, anytime. I speak English, Catalan and Spanish.",
+    "email": "Job offers, long messages, dragon briefs.",
+    "linkedin": "For the professional hellos.",
+    "cv": "The whole story on one page."
+  }
 }

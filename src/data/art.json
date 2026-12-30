@@ -210,7 +210,7 @@
  },
  "projectsBg": {
   "color": "#4a3322",
-  "label": "Armari buit amb 6 compartiments (graella 3×2)",
+  "label": "Armari buit amb 4 compartiments (graella 2×2)",
   "src": "src/img/illustrations/projects/projectsBg.png",
   "pos": {
    "x": 0,
@@ -227,7 +227,7 @@
   "pos": {
    "x": 14,
    "y": 10,
-   "w": 23,
+   "w": 34,
    "h": 38.5,
    "z": 2
   }
@@ -237,9 +237,9 @@
   "label": "Marioneta 2 en repòs dins el compartiment (a partir d'un CH del projecte)",
   "src": "src/img/illustrations/projects/puppet2.png",
   "pos": {
-   "x": 38.5,
+   "x": 52,
    "y": 10,
-   "w": 23,
+   "w": 34,
    "h": 38.5,
    "z": 2
   }
@@ -249,9 +249,9 @@
   "label": "Marioneta 3 en repòs dins el compartiment (a partir d'un CH del projecte)",
   "src": "src/img/illustrations/projects/puppet3.png",
   "pos": {
-   "x": 63,
-   "y": 10,
-   "w": 23,
+   "x": 14,
+   "y": 51.5,
+   "w": 34,
    "h": 38.5,
    "z": 2
   }
@@ -261,33 +261,9 @@
   "label": "Marioneta 4 en repòs dins el compartiment (a partir d'un CH del projecte)",
   "src": "src/img/illustrations/projects/puppet4.png",
   "pos": {
-   "x": 14,
+   "x": 52,
    "y": 51.5,
-   "w": 23,
-   "h": 38.5,
-   "z": 2
-  }
- },
- "puppet5": {
-  "color": "hsl(240 45% 42%)",
-  "label": "Marioneta 5 en repòs dins el compartiment (a partir d'un CH del projecte)",
-  "src": "src/img/illustrations/projects/puppet5.png",
-  "pos": {
-   "x": 38.5,
-   "y": 51.5,
-   "w": 23,
-   "h": 38.5,
-   "z": 2
-  }
- },
- "puppet6": {
-  "color": "hsl(300 45% 42%)",
-  "label": "Marioneta 6 en repòs dins el compartiment (a partir d'un CH del projecte)",
-  "src": "src/img/illustrations/projects/puppet6.png",
-  "pos": {
-   "x": 63,
-   "y": 51.5,
-   "w": 23,
+   "w": 34,
    "h": 38.5,
    "z": 2
   }

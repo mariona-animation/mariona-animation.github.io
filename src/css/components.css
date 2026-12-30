@@ -61,11 +61,14 @@ body:has(.home.lit) .fx > .art:first-child { opacity: .12; }
 .home .curtain img { object-fit: fill; }
 .home .curtain.l { left: 0; transform-origin: 0 0; }
 .home .curtain.r { right: 0; transform-origin: 100% 0; }
-.home.lit .curtain.l { transform: translateX(-18%); }
-.home.lit .curtain.r { transform: translateX(18%); }
+/* En repòs queden una mica cap enfora: així en obrir-se només es desplacen, sense estirar-se ni deixar forat */
+.home .curtain.l { transform: translateX(-14%); }
+.home .curtain.r { transform: translateX(14%); }
+.home.lit .curtain.l { transform: translateX(-28%); }
+.home.lit .curtain.r { transform: translateX(28%); }
 /* obertura només en carregar la web */
-.home.opening .curtain { animation: open 2.4s cubic-bezier(.6, 0, .2, 1) .35s backwards; }
-@keyframes open { from { transform: scaleX(3.4); } }
+.home.opening .curtain { animation: open 1.6s cubic-bezier(.4, 0, .2, 1) .2s backwards; }
+@keyframes open { from { transform: translateX(0); } }
 
 /* Cartell «Welcome»: penja al centre i puja quan s'encenen els llums */
 .welcome { --w: min(46cqw, 78cqh); position: absolute; z-index: 3; width: var(--w); aspect-ratio: 630 / 430; left: calc(50cqw - var(--w) / 2); top: calc(44cqh - var(--w) * .47); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% -100%; animation: sway 6s ease-in-out infinite; transition: translate .8s cubic-bezier(.5, -.3, .5, 1), scale .3s; }
