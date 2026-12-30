@@ -23,3 +23,6 @@ Textos, correu, LinkedIn, CV i ID de YouTube: `src/data/content.json`.
 
 ## Domini propi (quan toqui)
 Crea un fitxer `CNAME` a l'arrel amb el domini i configura Pages (Settings → Pages).
+
+## Home
+Els textos són a `content.json` (`HOME`). Els dibuixos (WebP) són a `src/img/illustrations/home/`; les capes de llum de l'escenari estan fusionades en `escenari_ences.webp` i `focus_llum.webp`, així que si en canvies una cal tornar-les a fusionar.

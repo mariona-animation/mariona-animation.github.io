@@ -253,6 +253,7 @@ def main():
     rows = [r for r in ws.iter_rows(min_row=2, values_only=True) if r[1]]
     cols = palette(len(rows)); manifest = {}
     for r, c in zip(rows, cols):
+        if r[2] == "Home": continue  # Home ja té els dibuixos definitius
         i, page, need, tipus, w, h = r[1], r[2], r[4], r[5], r[9], r[10]
         if not str(need).startswith("Sí"): print("salto", i, "(mirall)"); continue
         W, H = round(w*19.2*S), round(h*10.8*S)

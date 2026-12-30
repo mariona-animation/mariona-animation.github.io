@@ -58,7 +58,7 @@
  "posterLinkedin": {
   "color": "#2b5d9b",
   "label": "Pòster LinkedIn (penjat al marc, part inferior)",
-  "src": "src/img/logos/posterLinkedin.png",
+  "src": "src/img/logos/posterLinkedin.webp",
   "ref": {
    "x": 5,
    "y": 80.2,
@@ -70,7 +70,7 @@
  "posterMail": {
   "color": "#b5483a",
   "label": "Pòster Gmail / correu (penjat al marc, part inferior)",
-  "src": "src/img/logos/posterMail.png",
+  "src": "src/img/logos/posterMail.webp",
   "ref": {
    "x": 13,
    "y": 80.2,
@@ -82,7 +82,7 @@
  "posterCv": {
   "color": "#4f8a4b",
   "label": "Pòster CV (penjat al marc, part inferior)",
-  "src": "src/img/logos/posterCv.png",
+  "src": "src/img/logos/posterCv.webp",
   "ref": {
    "x": 21,
    "y": 80.2,
@@ -94,7 +94,7 @@
  "navHome": {
   "color": "#8c1d2c",
   "label": "Cartell de menú «Home» (penja amb cordills del marc de dalt)",
-  "src": "src/img/icons/navHome.png",
+  "src": "src/img/icons/navHome.webp",
   "ref": {
    "x": 23.6,
    "y": 0,
@@ -106,7 +106,7 @@
  "navProjects": {
   "color": "#2b5d9b",
   "label": "Cartell de menú «Projects» (penja amb cordills del marc de dalt)",
-  "src": "src/img/icons/navProjects.png",
+  "src": "src/img/icons/navProjects.webp",
   "ref": {
    "x": 32.6,
    "y": 0,
@@ -118,7 +118,7 @@
  "navAnimation": {
   "color": "#4f8a4b",
   "label": "Cartell de menú «Animation» (penja amb cordills del marc de dalt)",
-  "src": "src/img/icons/navAnimation.png",
+  "src": "src/img/icons/navAnimation.webp",
   "ref": {
    "x": 41.6,
    "y": 0,
@@ -130,7 +130,7 @@
  "navRig": {
   "color": "#c46b2d",
   "label": "Cartell de menú «Rig & Tools» (penja amb cordills del marc de dalt)",
-  "src": "src/img/icons/navRig.png",
+  "src": "src/img/icons/navRig.webp",
   "ref": {
    "x": 50.6,
    "y": 0,
@@ -142,7 +142,7 @@
  "navAbout": {
   "color": "#7b4d8f",
   "label": "Cartell de menú «About» (penja amb cordills del marc de dalt)",
-  "src": "src/img/icons/navAbout.png",
+  "src": "src/img/icons/navAbout.webp",
   "ref": {
    "x": 59.6,
    "y": 0,
@@ -154,7 +154,7 @@
  "navContact": {
   "color": "#4c8c8a",
   "label": "Cartell de menú «Contact» (penja amb cordills del marc de dalt)",
-  "src": "src/img/icons/navContact.png",
+  "src": "src/img/icons/navContact.webp",
   "ref": {
    "x": 68.6,
    "y": 0,
@@ -163,257 +163,50 @@
    "z": 35
   }
  },
- "stageBg": {
-  "color": "#3b2a4a",
-  "label": "Escenari buit: paret del fons + terra de fusta en perspectiva",
-  "src": "src/img/illustrations/home/stageBg.png",
-  "pos": {
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
-   "z": 1
-  }
+ "stageOff": {
+  "color": "transparent",
+  "label": "Escenari amb llums apagades",
+  "src": "src/img/illustrations/home/escenari_apagat.webp"
  },
- "garlandBack": {
-  "color": "#c46b2d",
-  "label": "Garlandes / banderins del fons de l'escenari",
-  "src": "src/img/illustrations/home/garlandBack.png",
-  "pos": {
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 20,
-   "z": 2
-  }
+ "stageOn": {
+  "color": "transparent",
+  "label": "Escenari encès (capes de llum fusionades)",
+  "src": "src/img/illustrations/home/escenari_ences.webp"
  },
- "homeAnim": {
-  "color": "#2f6f73",
-  "label": "Animació autoplay del fons (my best work)",
-  "video": "src/video/homeAnim.mp4",
-  "pos": {
-   "x": 27,
-   "y": 27,
-   "w": 46,
-   "h": 46,
-   "z": 3
-  }
+ "stageBeams": {
+  "color": "transparent",
+  "label": "Feixos dels focus",
+  "src": "src/img/illustrations/home/focus_llum.webp"
  },
- "reelRopes": {
-  "color": "#5b3a24",
-  "label": "Cordes del cartell de la showreel",
-  "src": "src/img/illustrations/home/reelRopes.png",
-  "pos": {
-   "x": 28,
-   "y": 2.4,
-   "w": 44,
-   "h": 19.6,
-   "z": 4
-  }
+ "curtainLOff": {
+  "color": "transparent",
+  "label": "Cortina esquerra apagada",
+  "src": "src/img/illustrations/home/cortina_esq_apagada.webp"
  },
- "reelBoard": {
-  "color": "#6b4426",
-  "label": "Cartell de fusta de la showreel (amb finestra transparent pel vídeo)",
-  "src": "src/img/illustrations/home/reelBoard.png",
-  "pos": {
-   "x": 28,
-   "y": 22,
-   "w": 44,
-   "h": 48.9,
-   "z": 5
-  }
+ "curtainLOn": {
+  "color": "transparent",
+  "label": "Cortina esquerra encesa",
+  "src": "src/img/illustrations/home/cortina_esq_encesa.webp"
  },
- "lightIdle": {
-  "color": "#888",
-  "label": "Il·luminació apagada: ambient fosc i fred amb vinyeta",
-  "src": "src/img/illustrations/home/lightIdle.png",
-  "ghost": true,
-  "pos": {
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
-   "z": 6
-  }
+ "curtainROff": {
+  "color": "transparent",
+  "label": "Cortina dreta apagada",
+  "src": "src/img/illustrations/home/cortina_dre_apagada.webp"
  },
- "lampsOff": {
-  "color": "#444444",
-  "label": "Focus de llum APAGATS (2 projectors penjats a dalt)",
-  "src": "src/img/illustrations/home/lampsOff.png",
-  "pos": {
-   "x": 0,
-   "y": 16,
-   "w": 100,
-   "h": 16,
-   "z": 7
-  }
+ "curtainROn": {
+  "color": "transparent",
+  "label": "Cortina dreta encesa",
+  "src": "src/img/illustrations/home/cortina_dre_encesa.webp"
  },
- "lampsOn": {
-  "color": "#d4a017",
-  "label": "Focus de llum ENCESOS (mateixa posició que lampsOff)",
-  "src": "src/img/illustrations/home/lampsOn.png",
-  "pos": {
-   "x": 0,
-   "y": 16,
-   "w": 100,
-   "h": 16,
-   "z": 8
-  }
+ "showreelFrame": {
+  "color": "transparent",
+  "label": "Marc penjat de la showreel",
+  "src": "src/img/illustrations/home/marc_showreel.webp"
  },
- "beamL": {
-  "color": "#888",
-  "label": "Feix de llum esquerre (con de llum cap al centre)",
-  "src": "src/img/illustrations/home/beamL.png",
-  "ghost": true,
-  "opacity": 0.7,
-  "blend": "screen",
-  "pos": {
-   "x": 12,
-   "y": 26,
-   "w": 34,
-   "h": 56,
-   "z": 9
-  }
- },
- "beamR": {
-  "same": "beamL",
-  "flip": true,
-  "ghost": true,
-  "opacity": 0.7,
-  "blend": "screen",
-  "pos": {
-   "x": 54,
-   "y": 26,
-   "w": 34,
-   "h": 56,
-   "z": 10
-  }
- },
- "lightLit": {
-  "color": "#888",
-  "label": "Llum càlida de l'escenari encès (taques de llum, ambient)",
-  "src": "src/img/illustrations/home/lightLit.png",
-  "ghost": true,
-  "blend": "screen",
-  "pos": {
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
-   "z": 11
-  }
- },
- "curtainL": {
-  "color": "#8c1d2c",
-  "label": "Cortina esquerra",
-  "src": "src/img/illustrations/home/curtainL.png",
-  "pos": {
-   "x": 0,
-   "y": 0,
-   "w": 24,
-   "h": 100,
-   "z": 12
-  }
- },
- "curtainR": {
-  "same": "curtainL",
-  "flip": true,
-  "pos": {
-   "x": 76,
-   "y": 0,
-   "w": 24,
-   "h": 100,
-   "z": 13
-  }
- },
- "valance": {
-  "color": "#a8323f",
-  "label": "Pelmet / cortineta superior (cobreix el cap de les cortines)",
-  "src": "src/img/illustrations/home/valance.png",
-  "pos": {
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 12,
-   "z": 14
-  }
- },
- "proscenium": {
-  "color": "#888",
-  "label": "Arc / marc de fusta de l'escenari (decoració exterior)",
-  "src": "src/img/illustrations/home/proscenium.png",
-  "ghost": true,
-  "pos": {
-   "x": 0,
-   "y": 0,
-   "w": 100,
-   "h": 100,
-   "z": 15
-  }
- },
- "garlandFront": {
-  "color": "#d4a017",
-  "label": "Garlanda de bombetes de davant (penja per sobre de les cortines)",
-  "src": "src/img/illustrations/home/garlandFront.png",
-  "pos": {
-   "x": 0,
-   "y": 11,
-   "w": 100,
-   "h": 9,
-   "z": 16
-  }
- },
- "garlandGlow": {
-  "color": "#888",
-  "label": "Garlanda amb bombetes ENCESES (només el resplendor, mateixa posició)",
-  "src": "src/img/illustrations/home/garlandGlow.png",
-  "ghost": true,
-  "blend": "screen",
-  "pos": {
-   "x": 0,
-   "y": 11,
-   "w": 100,
-   "h": 9,
-   "z": 17
-  }
- },
- "lever": {
-  "color": "#d4a017",
-  "label": "Palanca (llarga; la part baixa passa per sota de la màquina)",
-  "src": "src/img/illustrations/home/lever.png",
-  "pos": {
-   "x": 79.4,
-   "y": 15,
-   "w": 4.2,
-   "h": 50,
-   "z": 18
-  }
- },
- "machineBody": {
-  "color": "#c46b2d",
-  "label": "Màquina «SHOWREEL» (cartell dibuixat al cos, a sota la palanca)",
-  "src": "src/img/illustrations/home/machineBody.png",
-  "pos": {
-   "x": 69,
-   "y": 55,
-   "w": 25,
-   "h": 43,
-   "z": 19
-  }
- },
- "machineGlow": {
-  "color": "#888",
-  "label": "Màquina encesa (llums/bombetes de la màquina, mateixa posició)",
-  "src": "src/img/illustrations/home/machineGlow.png",
-  "ghost": true,
-  "blend": "screen",
-  "pos": {
-   "x": 69,
-   "y": 55,
-   "w": 25,
-   "h": 43,
-   "z": 20
-  }
+ "nina": {
+  "color": "transparent",
+  "label": "Nina asseguda al marc",
+  "src": "src/img/illustrations/home/nina.webp"
  },
  "projectsBg": {
   "color": "#4a3322",
@@ -702,5 +495,20 @@
  "door": {
   "color": "#5b3a24",
   "label": "Workshop door (amb cartell OPEN to work dibuixat)"
+ },
+ "welcome": {
+  "color": "transparent",
+  "label": "Cartell «Welcome to the showreel»",
+  "src": "src/img/illustrations/home/cartell_welcome.webp"
+ },
+ "leverBase": {
+  "color": "transparent",
+  "label": "Base de la palanca",
+  "src": "src/img/illustrations/home/palanca_base.webp"
+ },
+ "leverHandle": {
+  "color": "transparent",
+  "label": "Mànec de la palanca",
+  "src": "src/img/illustrations/home/palanca_manec.webp"
  }
 }

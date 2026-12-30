@@ -10,33 +10,69 @@ let opened = false; // les cortines només s'obren la primera vegada que es carr
 
 function Home() {
   setTitle("Home");
-  let lit = false;
+  const T = C.HOME;
   const opening = !opened; opened = true;
-  const stage = h("div", { class: "scene stage" + (opening ? " opening" : "") });
-  const frame = h("div", { class: "reel-frame" });
-  const reel = h("section", { class: "reel", style: place("reelBoard"), "aria-label": "Showreel", inert: true },
-    art("reelRopes", { className: "ropes", fill: true }), frame, art("reelBoard", { fill: true }));
-  const hit = h("button", { class: "lever-hit", "aria-pressed": "false" }, h("span", { class: "sr" }, "Showreel"));
-  const set = (v) => {
-    lit = v; stage.classList.toggle("lit", lit); hit.setAttribute("aria-pressed", String(lit)); reel.inert = !lit;
-    frame.replaceChildren(...(lit ? [h("iframe", { title: "Mariona Molera showreel", allowFullscreen: true,
-      src: `https://www.youtube-nocookie.com/embed/${C.CONFIG.showreelId}?autoplay=1&rel=0`,
-      allow: "autoplay; encrypted-media; picture-in-picture" })] : []));
+  const root = h("div", { class: "home" + (opening ? " opening" : "") });
+  const layer = (id, cls) => art(id, { fill: true, className: cls });
+
+  const video = h("div", { class: "screen-video" });
+  const nina = h("button", { class: "nina", "aria-label": T.hello },
+    art("nina", { fill: true }), h("span", { class: "bubble", "aria-hidden": "true" }, T.hello));
+  const reel = h("section", { class: "showreel", "aria-label": "Showreel", inert: true },
+    h("div", { class: "screen" }, video), layer("showreelFrame", "wood"), nina);
+  const welcome = h("button", { class: "welcome", "aria-label": T.sign }, layer("welcome"));
+  const lever = h("button", { class: "lever", "aria-label": T.lever, "aria-pressed": "false" },
+    h("span", { class: "halo", "aria-hidden": "true" }), layer("leverHandle", "handle"), layer("leverBase"),
+    h("span", { class: "hint", "aria-hidden": "true" }, T.hint));
+
+  const set = (lit) => {
+    if (lit === root.classList.contains("lit")) return;
+    root.classList.toggle("lit", lit);
+    clunk(lit);
+    lever.setAttribute("aria-pressed", String(lit));
+    reel.inert = !lit; welcome.inert = lit;
+    video.replaceChildren(...(lit ? [h("iframe", { title: "Mariona Molera showreel", allowFullscreen: true,
+      src: `https://www.youtube-nocookie.com/embed/${C.CONFIG.showreelId}?autoplay=1&rel=0&playsinline=1`,
+      allow: "autoplay; encrypted-media; picture-in-picture; fullscreen" })] : []));
   };
-  hit.addEventListener("click", () => set(!lit));
-  stage.append(
-    art("stageBg"), art("garlandBack"), art("homeAnim"), reel,
-    art("lightIdle", { className: "idle" }), art("lampsOff", { className: "idle" }), art("lampsOn", { className: "on flicker" }),
-    art("beamL", { className: "on" }), art("beamR", { className: "on" }), art("lightLit", { className: "on" }),
-    art("curtainL", { className: "curtain l" }), art("curtainR", { className: "curtain r" }),
-    art("valance"), art("proscenium"), art("garlandFront"), art("garlandGlow", { className: "on" }),
-    art("lever", { className: "lever-art" }), art("machineBody"), art("machineGlow", { className: "on" }), hit);
+  lever.addEventListener("click", () => set(!root.classList.contains("lit")));
+  welcome.addEventListener("click", () => { set(true); lever.focus({ preventScroll: true }); });
+  nina.addEventListener("click", () => {
+    nina.classList.remove("jump"); void nina.offsetWidth; nina.classList.add("jump");
+  });
+
+  root.append(
+    layer("stageOff", "bg"), layer("stageOn", "bg on"), layer("stageBeams", "bg beams"),
+    // bambolina de dalt: mateix dibuix retallat i enganxat al sostre
+    art("stageOff", { className: "top" }), art("stageOn", { className: "top on" }),
+    h("div", { class: "dust", "aria-hidden": "true" }, ...Array.from({ length: 24 }, (_, i) =>
+      h("i", { style: { "--x": `${(i * 37) % 100}%`, "--y": `${(i * 53) % 90}%`, "--d": `${6 + (i % 7)}s`, "--w": `${-(i % 9)}s` } }))),
+    ...["L", "R"].map((s) => h("div", { class: `curtain ${s === "L" ? "l" : "r"}` },
+      layer(`curtain${s}Off`), layer(`curtain${s}On`, "on"))),
+    welcome, reel, lever);
+
   const onKey = (e) => e.key === "Escape" && set(false);
   window.addEventListener("keydown", onKey);
   return {
-    el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Mariona Molera — Animation and rigging"), stage),
+    el: h("main", {}, h("h1", { class: "sr" }, "Mariona Molera — Animation and rigging"), root),
     destroy: () => window.removeEventListener("keydown", onKey),
   };
+}
+
+// Soroll d'interruptor, generat pel navegador (no cal cap fitxer d'àudio)
+let audio;
+function clunk(on) {
+  try {
+    audio ||= new AudioContext();
+    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+    o.type = "square";
+    o.frequency.setValueAtTime(on ? 180 : 120, t);
+    o.frequency.exponentialRampToValueAtTime(40, t + .09);
+    g.gain.setValueAtTime(.18, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .12);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + .13);
+  } catch { /* sense so */ }
 }
 
 function Projects() {

@@ -6,7 +6,7 @@
   --hand: "Caveat", "Comic Sans MS", cursive;
   --body: "Karla", system-ui, sans-serif;
   --fw: clamp(14px, 3.2vw, 62px); /* gruix del marc de fusta */
-  --nav-w: clamp(48px, 7.8vw, 150px);   /* cartell de menú: 300×164 px a ×2 */
+  --nav-w: clamp(56px, 9vw, 170px);   /* cartell de menú: 300×164 px a ×2 */
   --poster-w: clamp(64px, 7.2vw, 150px); /* pòster: 3:4 */
 }
 * { box-sizing: border-box; }
@@ -24,6 +24,9 @@ a { color: inherit; }
 .view { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; z-index: 1; }
 #main { min-height: 100%; display: grid; }
 .frame { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+/* el dibuix del marc es talla en 9 trossos: els 4 costats es veuen sempre, a qualsevol pantalla */
+.frame:not(.ph) { border: var(--fw) solid transparent; border-image: url(../img/illustrations/global/frame.png) 150 185 145 200 stretch; }
+.frame:not(.ph) > .art { display: none; }
 .frame.ph { border: var(--fw) solid var(--walnut); box-shadow: inset 0 0 0 3px var(--brass), inset 0 0 20px #000; }
 .frame.ph .fill { inset: calc(var(--fw) * -1); }
 /* Sense context d'apilament propi: així `screen`/`overlay` barregen amb tota la pàgina */

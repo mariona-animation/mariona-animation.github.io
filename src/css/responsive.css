@@ -1,6 +1,13 @@
 /* Responsive i preferències d'accessibilitat */
 @media (max-width: 720px) {
   .brand { display: none; }
+  .bar nav { gap: .8vw; }
+  .sign { --nav-w: 14vw; --y: 0px; }
+  .sign.active { --y: 14px; }
+  .welcome { --w: 88cqw; }
+  .showreel { --w: 112cqw; }
+  .lever { --w: 42cqw; }
+  .posters { --poster-w: 17vw; right: 1%; gap: 0; }
   .about { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
