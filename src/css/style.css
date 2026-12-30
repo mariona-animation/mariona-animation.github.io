@@ -7,7 +7,7 @@
   --body: "Karla", system-ui, sans-serif;
   --fw: clamp(14px, 3.2vw, 62px); /* gruix del marc de fusta */
   --nav-w: clamp(56px, 9vw, 170px);   /* cartell de menú: 300×164 px a ×2 */
-  --poster-w: clamp(64px, 7.2vw, 150px); /* pòster: 3:4 */
+  --poster-w: clamp(84px, 10vw, 210px); /* pòster: 3:4 */
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }

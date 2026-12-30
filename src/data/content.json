@@ -16,7 +16,8 @@
     "linkedin": "https://www.linkedin.com/in/mariona-molera",
     "cv": "https://canva.link/zunpbl0tav8vkty",
     "showreelId": "eb_JSiHpqLQ",
-    "showreelVideo": "videos/showreel.mp4"
+    "showreelVideo": "videos/showreel.mp4",
+    "credit": "Concept art in collaboration with Olivia Segarra"
   },
   "NAV": [
     {
@@ -54,27 +55,32 @@
     {
       "id": "file1",
       "anim": "anim1",
-      "title": "Personal piece 1"
+      "title": "Personal piece 1",
+      "text": ""
     },
     {
       "id": "file2",
       "anim": "anim2",
-      "title": "Personal piece 2"
+      "title": "Personal piece 2",
+      "text": ""
     },
     {
       "id": "file3",
       "anim": "anim3",
-      "title": "Personal piece 3"
+      "title": "Personal piece 3",
+      "text": ""
     },
     {
       "id": "file4",
       "anim": "anim4",
-      "title": "Personal piece 4"
+      "title": "Personal piece 4",
+      "text": ""
     },
     {
       "id": "file5",
       "anim": "anim5",
-      "title": "Personal piece 5"
+      "title": "Personal piece 5",
+      "text": ""
     }
   ],
   "PROJECTS": [
@@ -110,7 +116,6 @@
     }
   ],
   "HOME": {
-    "hint": "Pull me!",
     "lever": "Showreel lever",
     "sign": "Welcome to the showreel",
     "hello": "Hi there!"

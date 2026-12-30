@@ -22,8 +22,7 @@ function Home() {
     h("div", { class: "screen" }, video), layer("showreelFrame", "wood"), nina);
   const welcome = h("button", { class: "welcome", "aria-label": T.sign }, layer("welcome"));
   const lever = h("button", { class: "lever", "aria-label": T.lever, "aria-pressed": "false" },
-    h("span", { class: "halo", "aria-hidden": "true" }), layer("leverHandle", "handle"), layer("leverBase"),
-    h("span", { class: "hint", "aria-hidden": "true" }, T.hint));
+    h("span", { class: "halo", "aria-hidden": "true" }), layer("leverHandle", "handle"), layer("leverBase"));
 
   const set = (lit) => {
     if (lit === root.classList.contains("lit")) return;
@@ -59,9 +58,9 @@ function Home() {
 
 // La showreel és el fitxer videos/showreel.mp4. Si no hi és, es fa servir el vídeo de YouTube.
 function reelPlayer() {
-  const v = h("video", { src: C.CONFIG.showreelVideo, controls: true, autoplay: true, playsInline: true });
+  const v = h("video", { src: C.CONFIG.showreelVideo, controls: true, autoplay: true, loop: true, playsInline: true });
   v.addEventListener("error", () => v.replaceWith(h("iframe", { title: "Mariona Molera showreel", allowFullscreen: true,
-    src: `https://www.youtube-nocookie.com/embed/${C.CONFIG.showreelId}?autoplay=1&rel=0&playsinline=1`,
+    src: `https://www.youtube-nocookie.com/embed/${C.CONFIG.showreelId}?autoplay=1&rel=0&playsinline=1&loop=1&playlist=${C.CONFIG.showreelId}`,
     allow: "autoplay; encrypted-media; picture-in-picture; fullscreen" })), { once: true });
   return v;
 }
@@ -111,7 +110,9 @@ function Animation() {
   setTitle("Animation");
   const open = (f) => {
     const a = getArt(f.anim);
-    openModal({ title: f.title, wide: true, body: a.video ? h("video", { src: a.video, autoplay: true, controls: true, playsInline: true }) : h("span") });
+    openModal({ title: f.title, wide: true, body: h("div", {},
+      a.video && h("video", { src: a.video, autoplay: true, loop: true, controls: true, playsInline: true }),
+      f.text && h("p", {}, f.text)) });
   };
   const files = h("div", { class: "files3d" }, ...C.PAPERS.map((f, i) => FileSheet(f, i, open)));
   return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Animation"),
@@ -135,7 +136,8 @@ function About() {
       n("n1", "aboutPhoto", "Mariona"),
       n("n2", "aboutBio", "Who I am", "Placeholder: a short presentation goes here."),
       n("n3", "aboutExp", "Experience", "Placeholder: studios, projects, years."),
-      n("n4", "aboutSkills", "Skills", "Placeholder: software and tools."))) };
+      n("n4", "aboutSkills", "Skills", "Placeholder: software and tools.")),
+    h("p", { class: "credit" }, C.CONFIG.credit)) };
 }
 
 function Contact() {

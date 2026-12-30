@@ -6,8 +6,9 @@
   .sign.active { --y: 14px; }
   .welcome { --w: 88cqw; }
   .showreel, .lit .showreel { --w: 112cqw; }
-  .lever { --w: 42cqw; }
-  .posters { --poster-w: 17vw; right: 1%; gap: 0; }
+  .lit .showreel { top: calc(50cqh - var(--w) * .545); }
+  .lever { --w: 34cqw; }
+  .posters { --poster-w: 20vw; right: 1%; gap: 0; }
   .about { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
