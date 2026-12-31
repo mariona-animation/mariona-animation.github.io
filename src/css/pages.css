@@ -8,6 +8,7 @@
 .stage::before, .stage::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5%; z-index: -0; pointer-events: none;
   background: repeating-linear-gradient(90deg, #3d0d0b 0, #9a2a1c 22px, #3d0d0b 44px); }
 .stage::before { left: 0; } .stage::after { right: 0; }
+.stage { grid-template-columns: minmax(0, 1fr); }
 .stage > * { width: 100%; max-width: 980px; margin-inline: auto; }
 .marquee, .board-title, .sign-btn, .tags li { background: linear-gradient(165deg, #e8682a, #a93c17); color: #120804; border: 3px solid #120804; }
 .marquee { text-align: center; padding: 14px 20px; border-radius: 10px 16px 9px 14px; width: fit-content; min-width: min(420px, 100%); box-shadow: 0 0 0 5px #5a2f1f, 0 14px 24px #0009; }
@@ -78,9 +79,13 @@ dialog.wide { width: min(1250px, 95vw); max-width: 95vw; }
 .more .media:not(:has(video, img)) { display: none; }
 .more .media video { width: 100%; }
 .caption { left: 3%; translate: none; }
-.more .part:not(:has(video, img)) .words p { max-width: none; columns: 2 360px; column-gap: 34px; }
+.more .part:not(:has(video, img)) .words p { max-width: 70ch; }
+.part.needs-media:not(.ready) { display: none; }
 .peek-clip { position: absolute; inset: 3% 2%; }
 .peek-clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .slot .plate { z-index: 1; bottom: 4%; left: 4%; transform: none; }
 .soon { font-style: italic; color: #8c3416; }
 .peek-clip video { position: absolute; inset: 0; max-width: none; max-height: none; }
+/* nom i ofici visibles a Home, s'amaga quan s'obre la showreel */
+.nameplate { position: absolute; z-index: 5; left: 50%; bottom: 4%; translate: -50% 0; margin: 0; padding: 4px 18px; background: var(--paper); color: var(--ink); border: 3px solid #120804; border-radius: 8px 12px 7px 11px; font: 400 clamp(.8rem, 1.5vw, 1.3rem) var(--display); text-align: center; width: max-content; max-width: 90%; transition: opacity .4s; }
+.lit .nameplate { opacity: 0; }

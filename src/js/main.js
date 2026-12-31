@@ -42,12 +42,12 @@ function Home() {
       h("i", { style: { "--x": `${(i * 37) % 100}%`, "--y": `${(i * 53) % 90}%`, "--d": `${6 + (i % 7)}s`, "--w": `${-(i % 9)}s` } }))),
     ...["L", "R"].map((s) => h("div", { class: `curtain ${s === "L" ? "l" : "r"}` },
       layer(`curtain${s}Off`), layer(`curtain${s}On`, "on"))),
-    welcome, reel, lever);
+    welcome, reel, lever, h("p", { class: "nameplate" }, T.name));
 
   const onKey = (e) => e.key === "Escape" && set(false);
   window.addEventListener("keydown", onKey);
   return {
-    el: h("main", {}, h("h1", { class: "sr" }, "Mariona Molera — Animation and rigging"), root),
+    el: h("main", {}, h("h1", { class: "sr" }, T.name), root),
     destroy: () => window.removeEventListener("keydown", onKey),
   };
 }
@@ -152,9 +152,12 @@ function compare([before, after]) {
 const block3 = (b) => {
   const media = [b.compare && compare(b.compare), b.videos && h("div", { class: b.videos.length > 1 ? "clips" : "" },
     ...b.videos.map((src) => optional(muted(h("video", { src, controls: true, playsInline: true, preload: "metadata" })))))];
-  return h("section", { class: "part" },
+  const el = h("section", { class: "part" + (b.onlyWithMedia ? " needs-media" : "") },
     h("div", { class: "words" }, b.title && h("h2", {}, b.title), b.text && h("p", {}, b.text)),
     (b.compare || b.videos) && h("div", { class: "media" }, ...media));
+  // blocs que només tenen sentit amb el vídeo: amagats fins que carrega
+  if (b.onlyWithMedia) el.addEventListener("loadedmetadata", () => el.classList.add("ready"), true);
+  return el;
 };
 
 // Perspectiva 3D: els fitxers de darrere (k gran) es fan enrere
@@ -174,7 +177,8 @@ function Animation() {
   const open = (f) => {
     const a = getArt(f.anim);
     openModal({ title: f.title, wide: true, body: h("div", {},
-      a.video && muted(h("video", { class: "main-clip", src: a.video, autoplay: true, loop: true, controls: true, playsInline: true })),
+      f.sub && h("p", { class: "sub" }, f.sub),
+      a.video && soft(h("video", { class: "main-clip", src: a.video, autoplay: true, loop: true, controls: true, playsInline: true })),
       // sota el vídeo: blocs definits a content.json. Els fitxers que encara no hi són no es mostren.
       h("div", { class: "more" }, ...(f.blocks || []).map(block3))) });
   };
