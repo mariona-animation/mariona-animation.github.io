@@ -1,6 +1,0 @@
-Posa aquí aquests fitxers, amb el nom exacte:
-skinning.mp4
-skin_abans.jpg
-skin_despres.jpg
-feedback1.mp4 ... feedback5.mp4
-sequencia.mp4 (layout, opcional)

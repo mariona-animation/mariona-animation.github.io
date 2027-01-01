@@ -1,4 +1,5 @@
 import { setArt, getArt, art, h, openModal, setTitle, place } from "./components.js";
+import { compare, reviewBoard, filmClip } from "./viewers.js";
 
 const load = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
 let C; // content.json
@@ -62,7 +63,6 @@ function reelPlayer() {
 
 const REEL_VOLUME = 0.5;
 const VOLUME = 0.7; // volum dels vídeos de Projects
-const muted = (v) => { v.muted = true; return v; }; // els d'Animation surten sense so
 const soft = (v) => { v.volume = VOLUME; return v; };
 
 function youtube() {
@@ -135,26 +135,30 @@ function Projects() {
   return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Projects"), scene) };
 }
 
-// Vídeo o imatge que desapareix si el fitxer no existeix
-const optional = (el) => { el.addEventListener("error", () => el.remove(), { once: true }); return el; };
+// Cada animació té la seva carpeta a videos/ i el vídeo de dalt sempre es diu principal.mp4
+const inFolder = (folder, file) => (file.includes("/") ? file : `videos/${folder}/${file}`);
+const mainVideo = (folder) => inFolder(folder, "principal.mp4");
 
-function compare([before, after]) {
-  const top = h("img", { src: after, alt: "After skinning", class: "after" });
-  const box = h("figure", { class: "compare" },
-    h("div", {}, h("img", { src: before, alt: "Before skinning" }), top),
-    h("input", { type: "range", min: 0, max: 100, value: "50", "aria-label": "Blend before and after skinning",
-      oninput: (e) => { top.style.opacity = e.target.value / 100; } }),
-    h("figcaption", {}, h("span", {}, "Before skinning"), h("span", {}, "After skinning")));
-  box.querySelectorAll("img").forEach((i) => i.addEventListener("error", () => box.remove(), { once: true }));
-  return box;
+// Llista de les animacions ordenada segons ANIMATION_ORDER (1 = fitxer de davant del calaix).
+// Es retorna de darrere cap a davant, que és com es dibuixen.
+function papers() {
+  const order = C.ANIMATION_ORDER;
+  return Object.keys(order).filter((folder) => C.ANIMATIONS[folder])
+    .sort((a, b) => order[b] - order[a])
+    .map((folder, i) => ({ ...C.ANIMATIONS[folder], folder, id: `file${i + 1}` }));
 }
 
-const block3 = (b) => {
-  const media = [b.compare && compare(b.compare), b.videos && h("div", { class: b.videos.length > 1 ? "clips" : "" },
-    ...b.videos.map((src) => optional(muted(h("video", { src, controls: true, playsInline: true, preload: "metadata" })))))];
+// Un bloc de text d'una animació, amb els seus vídeos o imatges (tot opcional)
+const animBlock = (folder) => (b) => {
+  const at = (file) => inFolder(folder, file);
+  const media = [
+    b.compare && compare(b.compare.map(at), b.zoom),
+    b.notes && reviewBoard(mainVideo(folder), b.notes.map(at)),
+    ...(b.videos || []).map((file) => filmClip(at(file))),
+  ].filter(Boolean);
   const el = h("section", { class: "part" + (b.onlyWithMedia ? " needs-media" : "") },
     h("div", { class: "words" }, b.title && h("h2", {}, b.title), b.text && h("p", {}, b.text)),
-    (b.compare || b.videos) && h("div", { class: "media" }, ...media));
+    media.length > 0 && h("div", { class: "media" }, ...media));
   // blocs que només tenen sentit amb el vídeo: amagats fins que carrega
   if (b.onlyWithMedia) el.addEventListener("loadedmetadata", () => el.classList.add("ready"), true);
   return el;
@@ -162,12 +166,12 @@ const block3 = (b) => {
 
 // Perspectiva 3D: els fitxers de darrere (k gran) es fan enrere
 const ROT3 = [-1.4, 0.9, -0.7, 1.2, -0.4];
-function fileSheet(f, i, open) {
-  const src = getArt(f.anim).video;
+function fileSheet(f, i, total, open) {
+  const src = mainVideo(f.folder);
   const v = h("video", { src, loop: true, playsInline: true, preload: "metadata" }); v.muted = true;
   const play = () => v.play().catch(() => {}), stop = () => { v.pause(); v.currentTime = 0; };
   return h("button", { class: "file", "aria-label": f.title,
-    style: { zIndex: getArt(f.id).pos.z, "--k": C.PAPERS.length - 1 - i, "--rz": `${ROT3[i % ROT3.length]}deg` },
+    style: { zIndex: getArt(f.id).pos.z, "--k": total - 1 - i, "--rz": `${ROT3[i % ROT3.length]}deg` },
     onmouseenter: play, onmouseleave: stop, onfocus: play, onblur: stop, onclick: () => open(f) },
     h("span", { class: "win" }, v), art(f.id, { fill: true }), h("span", { class: "tab-text" }, f.title));
 }
@@ -175,14 +179,14 @@ function fileSheet(f, i, open) {
 function Animation() {
   setTitle("Animation");
   const open = (f) => {
-    const a = getArt(f.anim);
     openModal({ title: f.title, wide: true, body: h("div", {},
       f.sub && h("p", { class: "sub" }, f.sub),
-      a.video && soft(h("video", { class: "main-clip", src: a.video, autoplay: true, loop: true, controls: true, playsInline: true })),
-      // sota el vídeo: blocs definits a content.json. Els fitxers que encara no hi són no es mostren.
-      h("div", { class: "more" }, ...(f.blocks || []).map(block3))) });
+      soft(h("video", { class: "main-clip", src: mainVideo(f.folder), autoplay: true, loop: true, controls: true, playsInline: true })),
+      // sota el vídeo: blocs definits a content.json (ANIMATIONS). Els fitxers que encara no hi són no es mostren.
+      h("div", { class: "more" }, ...(f.blocks || []).map(animBlock(f.folder)))) });
   };
-  const files = h("div", { class: "files3d" }, ...C.PAPERS.map((f, i) => fileSheet(f, i, open)));
+  const list = papers();
+  const files = h("div", { class: "files3d" }, ...list.map((f, i) => fileSheet(f, i, list.length, open)));
   return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Animation"),
     h("div", { class: "scene drawer" }, art("drawerBg"), files, art("drawerFront"),
       h("p", { class: "caption" }, "Rummage through the drawer: hover to peek, click to watch."))) };

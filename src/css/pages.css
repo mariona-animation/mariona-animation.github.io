@@ -39,12 +39,6 @@
 /* Fitxa de cada animació */
 .part p { max-width: 70ch; }
 .clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; }
-.compare { margin: 16px 0; }
-.compare div { position: relative; }
-.compare img { display: block; width: 100%; }
-.compare .after { position: absolute; inset: 0; height: 100%; object-fit: contain; opacity: .5; }
-.compare input { width: 100%; accent-color: #a93c17; }
-.compare figcaption { display: flex; justify-content: space-between; font-weight: 700; }
 .part:not(:has(p, video, img)) { display: none; }
 /* Pàgines amples: aprofiten els laterals */
 .stage.broad { padding-inline: max(6%, 20px); }
@@ -79,7 +73,6 @@ dialog.wide { width: min(1250px, 95vw); max-width: 95vw; }
 .more .media:not(:has(video, img)) { display: none; }
 .more .media video { width: 100%; }
 .caption { left: 3%; translate: none; }
-.more .part:not(:has(video, img)) .words p { max-width: 70ch; }
 .part.needs-media:not(.ready) { display: none; }
 .peek-clip { position: absolute; inset: 3% 2%; }
 .peek-clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -89,3 +82,56 @@ dialog.wide { width: min(1250px, 95vw); max-width: 95vw; }
 /* nom i ofici visibles a Home, s'amaga quan s'obre la showreel */
 .nameplate { position: absolute; z-index: 5; left: 50%; bottom: 4%; translate: -50% 0; margin: 0; padding: 4px 18px; background: var(--paper); color: var(--ink); border: 3px solid #120804; border-radius: 8px 12px 7px 11px; font: 400 clamp(.8rem, 1.5vw, 1.3rem) var(--display); text-align: center; width: max-content; max-width: 90%; transition: opacity .4s; }
 .lit .nameplate { opacity: 0; }
+
+/* ===== Visors de la fitxa d'animació (viewers.js) ===== */
+.more .part:has(.compare, .review, .film) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.more .part:has(.compare, .review, .film) .media { order: 0; min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 10px; }
+.toolbar .right { margin-left: auto; }
+.chip { font: 400 .9rem var(--display); color: var(--ink); background: #fff6dd; border: 2px solid #120804; border-radius: 8px 11px 7px 10px; padding: 5px 13px; cursor: pointer; box-shadow: 0 3px 0 #120804; }
+.chip:active { translate: 0 2px; box-shadow: 0 1px 0 #120804; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: linear-gradient(165deg, #e8682a, #a93c17); }
+.hint { margin: 8px 0 0; text-align: center; font: 600 1.2rem var(--hand); color: #8c3416; }
+.compare input[type="range"], .review input[type="range"] { accent-color: #a93c17; cursor: pointer; }
+
+/* abans / després */
+.compare { margin: 0 auto; max-width: min(100%, 100vh); --p: 50; }
+.cmp-stage { position: relative; aspect-ratio: 1449 / 1035; overflow: hidden; border: 8px solid #5a2f1f; outline: 3px solid #120804; border-radius: 6px; background: #a1a1a1; user-select: none; }
+.cmp-layer { position: absolute; inset: 0; }
+.cmp-layer img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: var(--zx, 50%) var(--zy, 50%); transition: transform .5s; }
+.zoomed .cmp-layer img { transform: scale(2); }
+.cmp-tag { position: absolute; top: 10px; padding: 1px 10px; font: 400 .85rem var(--display); background: var(--paper); color: var(--ink); border: 2px solid #120804; border-radius: 6px; }
+.cmp-tag.left { left: 10px; } .cmp-tag.right { right: 10px; }
+.cmp-line { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); width: 4px; margin-left: -2px; background: #e8682a; box-shadow: 0 0 0 1px #120804; pointer-events: none; }
+.cmp-line::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; white-space: nowrap; padding: 4px 10px; font: 400 1rem var(--display); background: #e8682a; color: #120804; border: 3px solid #120804; border-radius: 20px; }
+.compare[data-mode="wipe"] .cmp-after { clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+.compare[data-mode="wipe"] .cmp-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare[data-mode="wipe"] .cmp-stage:focus-within { outline-color: var(--brass); }
+.compare:not([data-mode="wipe"]) :is(.cmp-line, .cmp-tag) { display: none; }
+.compare[data-mode="fade"] .cmp-after { opacity: calc(var(--p) / 100); }
+.compare[data-mode="fade"] > .cmp-range { width: 100%; margin-top: 12px; }
+.compare[data-mode="blink"] .cmp-after { animation: blink 1.3s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chip[data-mode="blink"] { display: none; } }
+
+/* correccions per sobre */
+.rv-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 10px; }
+.rv-tabs .chip { border-radius: 10px 14px 0 0; border-bottom: 0; box-shadow: none; translate: none; padding-block: 7px; }
+.rv-screen { --ar: 2.35; position: relative; aspect-ratio: var(--ar); border: 8px solid #5a2f1f; outline: 3px solid #120804; border-radius: 6px; background: #000; overflow: hidden; }
+dialog.wide .more .review .rv-screen video { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.side .rv-screen { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; aspect-ratio: auto; background: #5a2f1f; }
+dialog.wide .more .review.side .rv-screen video { position: static; aspect-ratio: var(--ar); height: auto; opacity: 1 !important; }
+.side .rv-mix { display: none; }
+.rv-scrub { flex: 1 1 160px; }
+.rv-label { font-weight: 700; }
+.rv-mix { display: flex; align-items: center; gap: 12px; padding: 8px 14px; font-weight: 700; background: #fff6dd; border: 2px solid #120804; border-radius: 10px; }
+.rv-mix input { flex: 1; min-width: 0; }
+@media (max-width: 720px) { .side .rv-screen { grid-template-columns: 1fr; } }
+
+/* vídeos amb marc de pel·lícula */
+.film { padding: 20px 8px; margin-top: 4px; border: 3px solid #120804; border-radius: 6px; background:
+  repeating-linear-gradient(90deg, transparent 0 10px, var(--paper) 10px 22px, transparent 22px 32px) 0 5px / 100% 10px no-repeat,
+  repeating-linear-gradient(90deg, transparent 0 10px, var(--paper) 10px 22px, transparent 22px 32px) 0 calc(100% - 5px) / 100% 10px no-repeat,
+  #1a100c; }
+.film + .film { margin-top: 14px; }
+dialog.wide .more .film video { display: block; width: 100%; height: auto; max-height: 75vh; }

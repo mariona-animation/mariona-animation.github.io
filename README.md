@@ -9,7 +9,8 @@ src/
   js/    main.js (pàgines i router) · components.js (dibuixos, modal, helpers)
   data/  art.json (dibuixos: posició, capa, mode…) · content.json (textos i enllaços)
   img/   icons/ (cartells del menú) · logos/ (pòsters) · illustrations/<pàgina>/ · diagrams/
-  video/ vídeos (MP4)
+  video/ efectes del marc (MP4)
+videos/ una carpeta per animació + showreel.mp4 (veure videos/LLEGEIX-ME.txt)
 tools/   generate_placeholders.py — regenera els placeholders des de dibuixos_web.xlsx
 ```
 

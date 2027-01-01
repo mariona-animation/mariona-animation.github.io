@@ -1,5 +1,4 @@
-Posa aquí els vídeos de Projects, amb aquests noms exactes:
+Vídeos de la pàgina Projects, amb aquests noms exactes:
 encore.mp4
 sprouts.mp4
-stigma.mp4
-here_be_dragons.mp4
+Stigma i Here Be Dragons fan servir el principal.mp4 de la seva carpeta d'animació (ho diu content.json).

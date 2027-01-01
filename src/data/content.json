@@ -1,4 +1,11 @@
 {
+  "ANIMATION_ORDER": {
+    "panther-chase": 1,
+    "stigma": 2,
+    "not-fair": 3,
+    "kitchen-inspection": 4,
+    "here-be-dragons": 5
+  },
   "CONFIG": {
     "name": "Mariona Molera",
     "openToWork": true,
@@ -41,79 +48,10 @@
       "art": "navContact"
     }
   ],
-  "PAPERS": [
-    {
-      "id": "file1",
-      "anim": "anim5",
-      "title": "Here Be Dragons",
-      "blocks": [
-        {
-          "text": "That’s Azuzhena, an aquatic dinosaur. As you can see, she’s very big and underwater, but she also has wings! So one reference animal wasn’t going to cover all of that, and that’s why I went looking for a few."
-        },
-        {
-          "title": "Animals",
-          "text": "For the enormous size, I chose whales. For that reptile way of moving through water, crocodiles. And for the wings underwater, I looked at fish and devilfish. My favourite part was the small stuff: the way those wings react to the water."
-        }
-      ],
-      "sub": "Creature animation, final render"
-    },
-    {
-      "id": "file2",
-      "anim": "anim4",
-      "title": "Kitchen Inspection",
-      "blocks": [
-        {
-          "text": "I can’t lie: even though it’s still in previs, this one is my favourite. An inspector goes through a kitchen terrorizing the young chef. I love it when he checks the fridge and gets so close to the camera that you really get to meet his sniffing nose."
-        },
-        {
-          "title": "Breaking physics, politely",
-          "text": "Time and I aren’t getting along, but you can already see where the laughs are meant to go. Exaggerated cartoon style is harder than it looks: the silhouette can be completely impossible and still has to make sense. I have so much fun with it. Turns out I have the soul of a Looney Tune."
-        }
-      ],
-      "sub": "Cartoon acting and comedy, previs (work in progress)"
-    },
-    {
-      "id": "file3",
-      "anim": "anim3",
-      "title": "Not Fair",
-      "blocks": [
-        {
-          "text": "My second ever acting shot, and I picked an audio I couldn’t resist: Brennan Lee Mulligan and Aabria Iyengar in one of their tabletop role-playing campaigns. I love that D&D story and those voices. When the audio is that good, you work very hard to deserve it."
-        },
-        {
-          "title": "Where it’s at",
-          "text": "I wanted to reinterpret the whole story and take it away from the D&D campaign. In my version, a son comes back home after being a pretty awful son to his mum. But this time she won’t let him in. It starts at a doorway with the two of them and moves in closer until it ends on him, closing his eyes. The first shots still need work, I know, but the last two are very close to pure drama."
-        }
-      ],
-      "sub": "Acting and lip sync, work in progress. Sound on!"
-    },
-    {
-      "id": "file4",
-      "anim": "anim2",
-      "title": "Stigma",
-      "blocks": [
-        {
-          "text": "A short film about a mother from an alien civilisation who has to sacrifice her child as part of a ritual. I collaborated on Stigma as an animator, and this shot is from the birth sequence."
-        },
-        {
-          "title": "Behind the shot",
-          "text": "It’s a close-up, so all the pain and effort has to read in the head, the neck and the face. There are no cartoon tricks to hide behind. Leonardo Pereira supervised the animation, and seeing the shot fully rendered on a big cinema screen was an amazing treat."
-        },
-        {
-          "title": "Notes I got",
-          "text": "Some of Leonardo’s notes on this shot.",
-          "videos": [
-            "videos/anim2/feedback1.mp4"
-          ],
-          "onlyWithMedia": true
-        }
-      ],
-      "sub": "Character animation, final render"
-    },
-    {
-      "id": "file5",
-      "anim": "anim1",
+  "ANIMATIONS": {
+    "panther-chase": {
       "title": "Panther Chase",
+      "sub": "Body mechanics and creature animation, work in progress",
       "blocks": [
         {
           "text": "In this shot, everything has to drag and follow through, from the vine right down to the tip of the panther’s tail. The hardest part was her zigzag. Getting that S shape to feel sinuous turned into something hypnotic, and I may have stared at it longer than necessary. The man still deserves more love and I have a few silhouettes left to fight."
@@ -121,36 +59,102 @@
         {
           "title": "Teaching a realistic cat cartoon tricks",
           "text": "The panther rig was built to be very realistic, and realistic panthers don’t do pushed poses. So I went in and reworked the skinning until she could stretch the way the shot needed. The shot still needs a lot of animation fixes, and I’d love to learn how they’re done and practise on this one. So maybe I’ll give an update soon.",
-          "videos": [
-            "videos/anim1/skinning.mp4"
-          ],
           "compare": [
-            "videos/anim1/skin_abans.jpg",
-            "videos/anim1/skin_despres.jpg"
+            "skin_abans.jpg",
+            "skin_despres.jpg"
+          ],
+          "zoom": [
+            56,
+            64
           ]
+        },
+        {
+          "title": "Painting the weights",
+          "videos": [
+            "skinning.mp4"
+          ],
+          "onlyWithMedia": true
         },
         {
           "title": "Notes from my mentor",
           "text": "Sergi Espada stayed with this shot all the way from layout to polish. He taught me so much about overlap, weight and appeal, and I’m really grateful for every note.",
-          "videos": [
-            "videos/anim1/feedback1.mp4",
-            "videos/anim1/feedback2.mp4",
-            "videos/anim1/feedback3.mp4",
-            "videos/anim1/feedback4.mp4",
-            "videos/anim1/feedback5.mp4"
+          "notes": [
+            "feedback1.mp4",
+            "feedback2.mp4",
+            "feedback3.mp4",
+            "feedback4.mp4"
           ]
         },
         {
           "title": "The fight isn’t over",
           "text": "This is one moment of a longer battle that’s still in layout. I want slow motion (clearly I was inspired by the Arcane fight scenes), with the poses held one extra beat before the final blow. And I’m dying to animate the crash, when the panther gets sent bouncing off the rock.",
           "videos": [
-            "videos/anim1/sequencia.mp4"
+            "sequencia.mp4"
           ]
         }
-      ],
-      "sub": "Body mechanics and creature animation, work in progress"
+      ]
+    },
+    "stigma": {
+      "title": "Stigma",
+      "sub": "Character animation, final render",
+      "blocks": [
+        {
+          "text": "A short film about a mother from an alien civilisation who has to sacrifice her child as part of a ritual. I collaborated on Stigma as an animator, and this shot is from the birth sequence."
+        },
+        {
+          "title": "Behind the shot",
+          "text": "It’s a close-up, so all the pain and effort has to read in the head, the neck and the face. Leonardo Pereira supervised the animation, and seeing the shot fully rendered on a big cinema screen was an amazing treat."
+        },
+        {
+          "title": "Notes I got",
+          "text": "Some of Leonardo’s notes on this shot.",
+          "onlyWithMedia": true,
+          "notes": [
+            "feedback1.mp4"
+          ]
+        }
+      ]
+    },
+    "not-fair": {
+      "title": "Not Fair",
+      "sub": "Acting and lip sync, work in progress. Sound on!",
+      "blocks": [
+        {
+          "text": "My second ever acting shot, and I picked audio I couldn’t resist: Brennan Lee Mulligan and Aabria Iyengar on Adventuring Academy, Dimension 20’s talk show. I love Dimension 20 and those voices. When the audio is that good, you work very hard to deserve it."
+        },
+        {
+          "title": "Where it’s at",
+          "text": "I wanted to reinterpret the whole story and take it away from the D&D table. In my version, a son comes back home after being a pretty awful son to his mum. But this time she won’t let him in. It starts at a doorway with the two of them and moves in closer until it ends on him, closing his eyes. The first shots still need work, I know, but the last two are very close to pure drama."
+        }
+      ]
+    },
+    "kitchen-inspection": {
+      "title": "Kitchen Inspection",
+      "sub": "Cartoon acting and comedy, previs (work in progress)",
+      "blocks": [
+        {
+          "text": "I can’t lie: even though it’s still in previs, this one is my favourite. An inspector goes through a kitchen terrorising the young chef. I love it when he checks the fridge and gets so close to the camera that you really get to meet his sniffing nose."
+        },
+        {
+          "title": "Breaking physics, politely",
+          "text": "Time and I aren’t getting along, but you can already see where the laughs are meant to go. An exaggerated cartoon style is harder than it looks: the silhouette can be completely impossible, but it still has to make sense. I have so much fun with it. Turns out I have the soul of a Looney Tune."
+        }
+      ]
+    },
+    "here-be-dragons": {
+      "title": "Here Be Dragons",
+      "sub": "Creature animation, final render",
+      "blocks": [
+        {
+          "text": "That’s Azuzhena, an aquatic dinosaur. As you can see, she’s very big and lives underwater, but she also has wings! So one reference animal wasn’t going to cover all of that, and that’s why I went looking for a few."
+        },
+        {
+          "title": "My animal references",
+          "text": "For the enormous size, I chose whales. For that reptile way of moving through water, crocodiles. And for the wings underwater, I looked at fish and manta rays. My favourite part was the small stuff: the way those wings react to the water."
+        }
+      ]
     }
-  ],
+  },
   "PROJECTS": [
     {
       "title": "ENCORE",
@@ -173,16 +177,16 @@
     {
       "title": "Stigma",
       "sub": "Short film, 3D animator",
-      "text": "A mother from an alien civilisation has to sacrifice her child in a ritual. I animated on the birth sequence.",
+      "text": "A mother from an alien civilisation has to sacrifice her child in a ritual. I animated part of the birth sequence.",
       "tags": [],
-      "video": "videos/anim2.mp4"
+      "video": "videos/stigma/principal.mp4"
     },
     {
       "title": "Here Be Dragons",
       "sub": "3D animator, a collaboration with La Salle, Ramon Llull University",
-      "text": "I got to animate Azuzhena, a very large underwater dinosaur. My research involved whales, crocodiles, fish and devilfish.",
+      "text": "I got to animate Azuzhena, a very large underwater dinosaur. My research involved whales, crocodiles, fish and manta rays.",
       "tags": [],
-      "video": "videos/anim5.mp4"
+      "video": "videos/here-be-dragons/principal.mp4"
     }
   ],
   "HOME": {
@@ -218,7 +222,7 @@
       {
         "title": "Animation and VFX Degree",
         "sub": "La Salle · Ramon Llull University · Sep 2023 – present",
-        "text": "Where I learned the full animation and VFX pipeline, from concept to compositing, and decided to stick with animation, with four animation courses. It’s also where I had the incredible opportunity to produce my very own short film, Encore, alongside my friends and the incredible team at 2Loud.",
+        "text": "Where I learned the full animation and VFX pipeline, from concept to compositing, and decided to stick with animation, taking four animation courses along the way. It’s also where I had the incredible opportunity to produce my very own short film, ENCORE, alongside my friends and the amazing team at 2Loud.",
         "tags": []
       }
     ],
@@ -232,7 +236,7 @@
       {
         "title": "On stage: animation",
         "tags": [
-          "Cartoon and stylized animation",
+          "Cartoon and stylised animation",
           "Body mechanics",
           "Acting, facial and lip sync",
           "Creature animation",
@@ -293,7 +297,7 @@
     }
   ],
   "SKILLS": [
-    "Cartoon and stylized animation",
+    "Cartoon and stylised animation",
     "Body mechanics",
     "Acting, facial and lip sync",
     "Creature animation",

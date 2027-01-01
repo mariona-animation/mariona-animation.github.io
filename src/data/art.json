@@ -340,66 +340,6 @@
    "z": 6
   }
  },
- "anim1": {
-  "color": "#333333",
-  "label": "Vídeo de l'animació personal 1",
-  "video": "videos/anim1.mp4",
-  "pos": {
-   "x": 26.5,
-   "y": 40,
-   "w": 47,
-   "h": 47,
-   "z": 2
-  }
- },
- "anim2": {
-  "color": "#333333",
-  "label": "Vídeo de l'animació personal 2",
-  "video": "videos/anim2.mp4",
-  "pos": {
-   "x": 26.5,
-   "y": 40,
-   "w": 47,
-   "h": 47,
-   "z": 3
-  }
- },
- "anim3": {
-  "color": "#333333",
-  "label": "Vídeo de l'animació personal 3",
-  "video": "videos/anim3.mp4",
-  "pos": {
-   "x": 26.5,
-   "y": 40,
-   "w": 47,
-   "h": 47,
-   "z": 4
-  }
- },
- "anim4": {
-  "color": "#333333",
-  "label": "Vídeo de l'animació personal 4",
-  "video": "videos/anim4.mp4",
-  "pos": {
-   "x": 26.5,
-   "y": 40,
-   "w": 47,
-   "h": 47,
-   "z": 5
-  }
- },
- "anim5": {
-  "color": "#333333",
-  "label": "Vídeo de l'animació personal 5",
-  "video": "videos/anim5.mp4",
-  "pos": {
-   "x": 26.5,
-   "y": 40,
-   "w": 47,
-   "h": 47,
-   "z": 6
-  }
- },
  "drawerFront": {
   "color": "#7d5233",
   "label": "Frontal del calaix amb tirador (tapa la part baixa dels fitxers)",
