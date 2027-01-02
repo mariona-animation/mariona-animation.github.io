@@ -1,7 +1,7 @@
 /* Base: variables, reset, marc, capes globals i escenes 16:9 */
 :root {
   --walnut: #3e2616; --oak: #8a5a34; --brass: #d4a017; --curtain: #8c1d2c;
-  --paper: #f1e4c3; --night: #1c1522; --ink: #2a1a10;
+  --paper: #f1e4c3; --night: #22100a; --ink: #2a1a10;
   --display: "Alfa Slab One", Georgia, serif;
   --hand: "Caveat", "Comic Sans MS", cursive;
   --body: "Karla", system-ui, sans-serif;
@@ -11,7 +11,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { background: #0c0810; color: var(--paper); font: 400 1.05rem/1.6 var(--body); overflow: hidden; }
+body { background: #140a05; color: var(--paper); font: 400 1.05rem/1.6 var(--body); overflow: hidden; }
 h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.15; margin: 0 0 .5em; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }

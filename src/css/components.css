@@ -37,7 +37,7 @@ dialog.wide .more video { height: auto; max-height: 80vh; }
 body:has(.home.lit) .posters:not(:hover, :focus-within) { transform: translateY(52%); }
 
 /* ----- Home (teatret) ----- */
-.home { position: absolute; inset: 0; overflow: hidden; container-type: size; background: #07090d; }
+.home { position: absolute; inset: 0; overflow: hidden; container-type: size; background: #120806; }
 /* Llums enceses d'entrada; s'apaguen quan cau la showreel (.lit = showreel oberta) */
 .home .on, .home .beams { opacity: 1; transition: opacity .8s ease; }
 .home.lit :is(.on, .beams) { opacity: 0; }

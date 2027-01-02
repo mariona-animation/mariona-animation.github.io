@@ -20,3 +20,14 @@
 }
 @media (max-width: 720px) { .mail { font-size: .95rem; } }
 @media (max-width: 720px) { body:has(.stage) { --poster-w: 20vw; } .words.with-side { grid-template-columns: 1fr; } }
+/* Mòbil: el menú són botons grans (els cartells dibuixats quedaven massa petits) */
+@media (max-width: 720px) {
+  .bar { height: auto; }
+  .bar nav { position: static; transform: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; }
+  .bar .sign, .bar .sign.active, .bar .sign:hover, .bar .sign:focus-visible { width: auto; aspect-ratio: auto; transform: none; transition: none; padding: 7px 2px; text-align: center; text-decoration: none; white-space: nowrap; font: 400 .85rem var(--display); color: #120804; background: linear-gradient(165deg, #ff8a3d, #c4491a); border: 3px solid #120804; border-radius: 8px 12px 7px 11px; box-shadow: 0 3px 0 #120804; }
+  .bar .sign.active { background: #3a1d10; color: #ffe7b8; }
+  .bar .sign .art { display: none; }
+  .bar .sign .sr { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; }
+  body:not(:has(.home)) .view { top: 98px; }
+  .stage { padding-top: 22px; }
+}

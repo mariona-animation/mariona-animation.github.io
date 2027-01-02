@@ -102,28 +102,13 @@
         },
         {
           "title": "Notes I got",
-          "text": "From the first blocking to the last playblast, with Leonardo’s notes drawn on top. Jump to the final version to see where it all ended up.",
+          "text": "The shot round by round, with Leonardo’s notes. Jump to the final version to see where it all ended up.",
           "notes": [
-            [
-              "blocking1.mp4",
-              "Blocking 1"
-            ],
-            [
-              "blocking2.mp4",
-              "Blocking 2"
-            ],
-            [
-              "spline1.mp4",
-              "Spline 1"
-            ],
-            [
-              "spline3.mp4",
-              "Spline 3"
-            ],
-            [
-              "playblast.mp4",
-              "Playblast"
-            ]
+            "blocking1.mp4",
+            "blocking2.mp4",
+            "spline1.mp4",
+            "spline3.mp4",
+            "playblast.mp4"
           ],
           "grid": "feedbackGeneral.mp4"
         }
@@ -319,7 +304,7 @@
   ],
   "CONTACT": {
     "subtitle": "Open to work, suitcase ready",
-    "headline": "Looking for a junior animator?",
+    "headline": "Let’s make something move!",
     "text": "I’d love to join a studio team where I can animate, get notes and keep learning. I’m in Barcelona, happy to relocate, and I speak Catalan, Spanish and English.",
     "email": "Job offers, interview invites and long messages.",
     "linkedin": "For the professional hellos.",
