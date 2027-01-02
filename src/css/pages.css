@@ -1,17 +1,38 @@
 /* Pàgines interiors: mateix teatre que Home (cortines, fusta, cartells taronges), tot amb CSS */
-.stage { position: relative; align-content: start; display: grid; gap: 34px; padding: 110px max(9%, 20px) 190px; min-height: 100%;
-  background:
-    radial-gradient(ellipse 60% 420px at 50% 0, rgba(255,190,90,.3), transparent) ,
-    linear-gradient(90deg, rgba(0,0,0,.55), transparent 9% 91%, rgba(0,0,0,.55)),
-    linear-gradient(90deg, #5c1712, transparent 8% 92%, #5c1712),
-    #0d0f16; background-attachment: local; }
+.stage { position: relative; align-content: start; display: grid; gap: 34px; padding: 110px max(9%, 20px) 50px; min-height: 100%; }
+/* teló de fons pintat: llums de posta de sol (taronja i lila), focus i cercles de llum. Queda fix mentre es fa scroll */
+body:has(.stage) { --poster-w: clamp(78px, 7.5vw, 150px); --floor: calc(var(--poster-w) * .82); }
+body:has(.stage) .view { bottom: var(--floor); }
+body:has(.stage) .inner { background:
+  radial-gradient(circle at 13% 74%, #ffb86b2e 0 70px, transparent 72px),
+  radial-gradient(circle at 19% 66%, #ff7a5924 0 44px, transparent 46px),
+  radial-gradient(circle at 87% 22%, transparent 0 88px, #d99bff26 90px 112px, transparent 114px),
+  radial-gradient(circle at 92% 70%, #b473ff24 0 58px, transparent 60px),
+  radial-gradient(ellipse 42% 55% at 8% 28%, #ff7a2f66, transparent 70%),
+  radial-gradient(ellipse 46% 60% at 94% 44%, #8c4fd977, transparent 70%),
+  radial-gradient(ellipse 75% 45% at 50% 100%, #ff6a5566, transparent 72%),
+  linear-gradient(#27163f, #4c2048 48%, #8a3527); }
+body:has(.stage) .inner::before { content: ""; position: absolute; inset: -40px; pointer-events: none; filter: blur(12px); animation: breathe 7s ease-in-out infinite; background:
+  conic-gradient(from 138deg at 16% -6%, transparent, #ffc27a40 14deg, transparent 30deg),
+  conic-gradient(from 166deg at 50% -12%, transparent, #ffe3b02b 14deg, transparent 28deg),
+  conic-gradient(from 192deg at 84% -6%, transparent, #d7a6ff40 14deg, transparent 30deg); }
+/* terra de l'escenari: els cartells de CV, Mail i LinkedIn s'hi aguanten sense tapar el text */
+body:has(.stage) .inner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--floor); z-index: 2; border-top: 5px solid #120804; background:
+  linear-gradient(#0008, transparent 22px),
+  repeating-linear-gradient(90deg, transparent 0 138px, #12080499 138px 141px),
+  linear-gradient(#8a4a26, #5a2a16); }
+body:has(.stage) .fx > .art:first-child { opacity: .22; }
 .stage::before, .stage::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5%; z-index: -0; pointer-events: none;
   background: repeating-linear-gradient(90deg, #3d0d0b 0, #9a2a1c 22px, #3d0d0b 44px); }
 .stage::before { left: 0; } .stage::after { right: 0; }
 .stage { grid-template-columns: minmax(0, 1fr); }
 .stage > * { width: 100%; max-width: 980px; margin-inline: auto; }
-.marquee, .board-title, .sign-btn, .tags li { background: linear-gradient(165deg, #e8682a, #a93c17); color: #120804; border: 3px solid #120804; }
-.marquee { text-align: center; padding: 14px 20px; border-radius: 10px 16px 9px 14px; width: fit-content; min-width: min(420px, 100%); box-shadow: 0 0 0 5px #5a2f1f, 0 14px 24px #0009; }
+.marquee { text-align: center; padding: 14px 20px; border-radius: 10px 16px 9px 14px; width: fit-content; min-width: min(420px, 100%); box-shadow: 0 0 0 5px #8a5a34, 0 14px 24px #0009; color: #ffe7b8; border: 3px solid #120804; padding-block: 24px;
+  /* rètol de teatre amb bombetes */
+  background:
+    radial-gradient(circle, #fff3c4 0 3px, #ffb04d66 4px, transparent 7px) 50% 3px / 26px 14px repeat-x,
+    radial-gradient(circle, #fff3c4 0 3px, #ffb04d66 4px, transparent 7px) 50% calc(100% - 3px) / 26px 14px repeat-x,
+    linear-gradient(#43240f, #23120a); }
 .marquee h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); }
 .marquee p { margin: 0; font-weight: 700; }
 .stage section > h2 { color: var(--brass); }
@@ -20,18 +41,20 @@
 .card { background: var(--paper); color: var(--ink); border: 3px solid #120804; border-radius: 6px; box-shadow: 0 0 0 5px #5a2f1f, 0 12px 22px #0009; padding: 18px; text-align: left; }
 .card p { margin: .5em 0 0; }
 .card.wide { grid-column: 1 / -1; }
-.board-title { display: inline-block; margin: 0; padding: 4px 14px; border-radius: 6px 10px 5px 9px; font: 400 1.15rem var(--display); }
+.board-title { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 2px dashed #a93c1766; color: #6e2710; font: 400 1.3rem var(--display); }
 .sub { font-weight: 700; color: #8c3416; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
-.tags li { padding: 2px 12px; border-width: 2px; border-radius: 20px; font-weight: 700; font-size: .9rem; }
+.tags li { padding: 1px 9px; border-radius: 4px; background: #e2c98f; color: var(--ink); font-size: .9rem; }
 .tile { font: inherit; cursor: pointer; padding: 10px; transition: transform .3s; }
 .tile:hover { transform: translateY(-6px) rotate(-.6deg); }
 .tile video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; margin-bottom: 10px; }
 .intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 30px; align-items: center; }
 .photo { width: 100%; border: 10px solid #5a2f1f; outline: 3px solid #120804; border-radius: 8px; box-shadow: 0 0 40px #ffb04d55; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.sign-btn { padding: 8px 18px; border-radius: 8px 12px 7px 11px; font: 400 1rem var(--display); text-decoration: none; cursor: pointer; }
-.sign-btn:hover { filter: brightness(1.15); }
+/* Tot el que es pot clicar (i només això): taronja, amb relleu, i s'enfonsa en prémer */
+.sign-btn, .chip, .btn { color: #120804; background: linear-gradient(165deg, #ff8a3d, #c4491a); border: 3px solid #120804; border-radius: 8px 12px 7px 11px; font: 400 1rem var(--display); text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 #120804; translate: 0 0; transition: translate .12s, box-shadow .12s, filter .12s; }
+.sign-btn:hover, .chip:hover, .btn:hover { filter: brightness(1.12); translate: 0 -2px; box-shadow: 0 6px 0 #120804; }
+.sign-btn:active, .chip:active, .btn:active { translate: 0 3px; box-shadow: 0 1px 0 #120804; }
 .stage .contact-card { max-width: 640px; text-align: center; }
 .contact-card .actions { justify-content: center; }
 .mail { font-weight: 700; font-size: 1.2rem; overflow-wrap: anywhere; }
@@ -54,8 +77,9 @@
 .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: stretch; }
 .story section > .card { margin-bottom: 14px; }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 50px; align-items: center; }
-.pitch h2 { font-size: clamp(2.2rem, 5vw, 4.6rem); color: #ffb04d; text-shadow: 0 4px 0 #120804; }
-.pitch p { font-size: 1.25rem; max-width: 46ch; }
+.pitch { background: var(--paper); color: var(--ink); padding: clamp(20px, 3vw, 44px); border: 3px solid #120804; border-radius: 10px 16px 9px 14px; box-shadow: 0 0 0 10px #5a2f1f, 0 0 0 13px #120804, 0 22px 34px #000a; rotate: -.5deg; }
+.pitch h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); color: #8c3416; }
+.pitch p { font-size: 1.25rem; max-width: 46ch; margin-bottom: 0; }
 .tickets { display: grid; gap: 26px; }
 .ticket:nth-child(1) { rotate: -1deg; } .ticket:nth-child(2) { rotate: 1.2deg; } .ticket:nth-child(3) { rotate: -.6deg; }
 .ticket .actions { margin-top: 12px; }
@@ -67,6 +91,9 @@
 /* Fitxa d'animació: text i imatge de costat, alternant */
 dialog.wide { width: min(1250px, 95vw); max-width: 95vw; }
 .main-clip { display: block; width: 100%; max-height: 68vh; background: #000; }
+dialog video.main-clip, dialog.wide video.main-clip { width: min(100%, calc((94vh - 240px) * var(--ar, 1.7778))); height: auto; max-height: none; aspect-ratio: var(--ar, 1.7778); margin-inline: auto; }
+dialog .more { margin-top: 16px; }
+.more .part:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .more .part { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 26px; align-items: center; margin-top: 30px; padding-top: 24px; border-top: 3px dashed #a93c1766; }
 .more .part:nth-child(odd) .media { order: -1; }
 .more .words p { font-size: 1.1rem; }
@@ -88,14 +115,14 @@ dialog.wide { width: min(1250px, 95vw); max-width: 95vw; }
 .more .part:has(.compare, .review, .film) .media { order: 0; min-width: 0; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 10px; }
 .toolbar .right { margin-left: auto; }
-.chip { font: 400 .9rem var(--display); color: var(--ink); background: #fff6dd; border: 2px solid #120804; border-radius: 8px 11px 7px 10px; padding: 5px 13px; cursor: pointer; box-shadow: 0 3px 0 #120804; }
-.chip:active { translate: 0 2px; box-shadow: 0 1px 0 #120804; }
-.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: linear-gradient(165deg, #e8682a, #a93c17); }
+.chip { font-size: .9rem; border-width: 2px; padding: 5px 13px; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: #3a1d10; color: #ffe7b8; translate: 0 3px; box-shadow: 0 1px 0 #120804; }
+.toolbar .chip { margin-bottom: 3px; }
 .hint { margin: 8px 0 0; text-align: center; font: 600 1.2rem var(--hand); color: #8c3416; }
 .compare input[type="range"], .review input[type="range"] { accent-color: #a93c17; cursor: pointer; }
 
 /* abans / després */
-.compare { margin: 0 auto; max-width: min(100%, 100vh); --p: 50; }
+.compare { margin: 0 auto; max-width: min(100%, 680px); --p: 50; }
 .cmp-stage { position: relative; aspect-ratio: 1449 / 1035; overflow: hidden; border: 8px solid #5a2f1f; outline: 3px solid #120804; border-radius: 6px; background: #a1a1a1; user-select: none; }
 .cmp-layer { position: absolute; inset: 0; }
 .cmp-layer img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: var(--zx, 50%) var(--zy, 50%); transition: transform .5s; }
@@ -110,23 +137,16 @@ dialog.wide { width: min(1250px, 95vw); max-width: 95vw; }
 .compare:not([data-mode="wipe"]) :is(.cmp-line, .cmp-tag) { display: none; }
 .compare[data-mode="fade"] .cmp-after { opacity: calc(var(--p) / 100); }
 .compare[data-mode="fade"] > .cmp-range { width: 100%; margin-top: 12px; }
-.compare[data-mode="blink"] .cmp-after { animation: blink 1.3s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .chip[data-mode="blink"] { display: none; } }
-
 /* correccions per sobre */
 .rv-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 10px; }
-.rv-tabs .chip { border-radius: 10px 14px 0 0; border-bottom: 0; box-shadow: none; translate: none; padding-block: 7px; }
+.rv-tabs { margin-bottom: 14px; }
+.rv-tabs .chip:last-child { margin-left: auto; }
 .rv-screen { --ar: 2.35; position: relative; aspect-ratio: var(--ar); border: 8px solid #5a2f1f; outline: 3px solid #120804; border-radius: 6px; background: #000; overflow: hidden; }
 dialog.wide .more .review .rv-screen video { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; }
-.side .rv-screen { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; aspect-ratio: auto; background: #5a2f1f; }
-dialog.wide .more .review.side .rv-screen video { position: static; aspect-ratio: var(--ar); height: auto; opacity: 1 !important; }
-.side .rv-mix { display: none; }
 .rv-scrub { flex: 1 1 160px; }
 .rv-label { font-weight: 700; }
 .rv-mix { display: flex; align-items: center; gap: 12px; padding: 8px 14px; font-weight: 700; background: #fff6dd; border: 2px solid #120804; border-radius: 10px; }
 .rv-mix input { flex: 1; min-width: 0; }
-@media (max-width: 720px) { .side .rv-screen { grid-template-columns: 1fr; } }
 
 /* vídeos amb marc de pel·lícula */
 .film { padding: 20px 8px; margin-top: 4px; border: 3px solid #120804; border-radius: 6px; background:
@@ -135,3 +155,13 @@ dialog.wide .more .review.side .rv-screen video { position: static; aspect-ratio
   #1a100c; }
 .film + .film { margin-top: 14px; }
 dialog.wide .more .film video { display: block; width: 100%; height: auto; max-height: 75vh; }
+.rv-speed { display: inline-flex; align-items: center; gap: 8px; }
+.final .rv-mix, .final .hint { visibility: hidden; }
+/* text amb un vídeo petit al costat */
+.words.with-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 24px; align-items: center; }
+.words.with-side .film { margin: 0; }
+/* la placa de cada compartiment es clica: mateix aspecte que els botons */
+.slot .plate { background: linear-gradient(165deg, #ff8a3d, #c4491a); color: #120804; font-family: var(--display); font-weight: 400; box-shadow: 0 3px 0 #120804; }
+.slot:hover .plate, .slot:focus-visible .plate { filter: brightness(1.12); }
+.sign-btn { display: inline-block; padding: 8px 18px; }
+.rv-screen { box-sizing: content-box; }

@@ -57,25 +57,6 @@
           "text": "In this shot, everything has to drag and follow through, from the vine right down to the tip of the panther’s tail. The hardest part was her zigzag. Getting that S shape to feel sinuous turned into something hypnotic, and I may have stared at it longer than necessary. The man still deserves more love and I have a few silhouettes left to fight."
         },
         {
-          "title": "Teaching a realistic cat cartoon tricks",
-          "text": "The panther rig was built to be very realistic, and realistic panthers don’t do pushed poses. So I went in and reworked the skinning until she could stretch the way the shot needed. The shot still needs a lot of animation fixes, and I’d love to learn how they’re done and practise on this one. So maybe I’ll give an update soon.",
-          "compare": [
-            "skin_abans.jpg",
-            "skin_despres.jpg"
-          ],
-          "zoom": [
-            56,
-            64
-          ]
-        },
-        {
-          "title": "Painting the weights",
-          "videos": [
-            "skinning.mp4"
-          ],
-          "onlyWithMedia": true
-        },
-        {
           "title": "Notes from my mentor",
           "text": "Sergi Espada stayed with this shot all the way from layout to polish. He taught me so much about overlap, weight and appeal, and I’m really grateful for every note.",
           "notes": [
@@ -83,13 +64,27 @@
             "feedback2.mp4",
             "feedback3.mp4",
             "feedback4.mp4"
-          ]
+          ],
+          "grid": "feedbackGeneral.mp4"
         },
         {
           "title": "The fight isn’t over",
           "text": "This is one moment of a longer battle that’s still in layout. I want slow motion (clearly I was inspired by the Arcane fight scenes), with the poses held one extra beat before the final blow. And I’m dying to animate the crash, when the panther gets sent bouncing off the rock.",
           "videos": [
             "sequencia.mp4"
+          ]
+        },
+        {
+          "title": "Teaching a realistic cat cartoon tricks",
+          "text": "The panther rig was built to be very realistic, and realistic panthers don’t do pushed poses. So I went in and reworked the skinning until she could stretch the way the shot needed. The shot still needs a lot of animation fixes, and I’d love to learn how they’re done and practise on this one. So maybe I’ll give an update soon.",
+          "side": "skinning.mp4",
+          "compare": [
+            "skin_abans.jpg",
+            "skin_despres.jpg"
+          ],
+          "zoom": [
+            56,
+            64
           ]
         }
       ]
@@ -107,11 +102,30 @@
         },
         {
           "title": "Notes I got",
-          "text": "Some of Leonardo’s notes on this shot.",
-          "onlyWithMedia": true,
+          "text": "From the first blocking to the last playblast, with Leonardo’s notes drawn on top. Jump to the final version to see where it all ended up.",
           "notes": [
-            "feedback1.mp4"
-          ]
+            [
+              "blocking1.mp4",
+              "Blocking 1"
+            ],
+            [
+              "blocking2.mp4",
+              "Blocking 2"
+            ],
+            [
+              "spline1.mp4",
+              "Spline 1"
+            ],
+            [
+              "spline3.mp4",
+              "Spline 3"
+            ],
+            [
+              "playblast.mp4",
+              "Playblast"
+            ]
+          ],
+          "grid": "feedbackGeneral.mp4"
         }
       ]
     },
@@ -192,7 +206,6 @@
   "HOME": {
     "lever": "Showreel lever",
     "sign": "Welcome to the showreel",
-    "hello": "Hi there!",
     "name": "Mariona Molera, junior 3D animator"
   },
   "ABOUT": {

@@ -22,7 +22,6 @@ export function compare([before, after], zoom) {
   const hints = {
     wipe: "Drag across the image to compare.",
     fade: "Slide to fade from before to after.",
-    blink: "Keep your eyes on the chest.",
   };
   const hint = h("figcaption", { class: "hint" });
   const setMode = (mode, btn) => {
@@ -34,7 +33,7 @@ export function compare([before, after], zoom) {
     hint.textContent = hints[mode];
     press(modes, btn);
   };
-  const modes = [["wipe", "Wipe"], ["fade", "Opacity"], ["blink", "Blink"]]
+  const modes = [["wipe", "Wipe"], ["fade", "Opacity"]]
     .map(([id, label]) => chip(label, (e) => setMode(id, e.currentTarget), { "data-mode": id }));
 
   const bar = h("div", { class: "toolbar" }, ...modes);
@@ -54,15 +53,16 @@ export function compare([before, after], zoom) {
 }
 
 /* ---------- Correccions per sobre de l'animació ----------
-   base  = el vídeo principal de l'animació
-   notes = els vídeos amb els dibuixos del mentor (un per pestanya) */
-export function reviewBoard(base, notes) {
+   base  = el vídeo principal de l'animació (també és l'última pestanya, «Final version»)
+   notes = els vídeos amb els dibuixos del mentor (un per pestanya): "fitxer.mp4" o ["fitxer.mp4", "Nom"]
+   grid  = opcional, un sol vídeo amb totes les versions en play alhora (pestanya «All at once») */
+export function reviewBoard(base, notes, grid) {
   const video = (cls, attrs = {}) => { const v = h("video", { class: cls, playsInline: true, loop: true, preload: "auto", ...attrs }); v.muted = true; return v; };
   const under = video("rv-base", { "aria-label": "Current version of the shot" });
   const over = video("rv-over", { "aria-label": "Notes drawn over the shot" });
   const screen = h("div", { class: "rv-screen" }, under, over);
 
-  let rate = 0.5, wantPlay = true, visible = false, keepTime = 0, current = 0;
+  let rate = 1, wantPlay = true, visible = false, keepTime = 0, current = 0, baseRatio = 0;
 
   const play = () => { over.playbackRate = under.playbackRate = rate; over.play().catch(() => {}); under.play().catch(() => {}); };
   const pause = () => { over.pause(); under.pause(); };
@@ -73,13 +73,17 @@ export function reviewBoard(base, notes) {
   };
 
   // pestanyes
-  const tabs = notes.map((src, i) => chip(`Notes ${i + 1}`, () => select(i), { role: "tab" }));
+  const list = [...notes.map((n, i) => (Array.isArray(n) ? n : [n, `Notes ${i + 1}`])), [base, "Final version"], ...(grid ? [[grid, "All at once"]] : [])];
+  const sources = list.map(([src]) => src), last = notes.length;
+  const tabs = list.map(([, label], i) => chip(label, () => select(i), { role: "tab" }));
   const tabBar = h("div", { class: "rv-tabs", role: "tablist" }, ...tabs);
   function select(i) {
     current = i;
     keepTime = over.currentTime || 0;
     tabs.forEach((t, n) => t.setAttribute("aria-selected", String(n === i)));
-    over.src = notes[i];
+    box.classList.toggle("final", i >= last); // aquí no hi ha res a barrejar
+    over.style.opacity = i >= last ? 1 : mix.value / 100;
+    over.src = sources[i];
   }
 
   // transport
@@ -88,7 +92,7 @@ export function reviewBoard(base, notes) {
   const step = (dir) => {
     stop();
     const d = over.duration || 1;
-    over.currentTime = (over.currentTime + dir / 30 + d) % d;
+    over.currentTime = (over.currentTime + dir / 24 + d) % d;
   };
   const scrub = h("input", { type: "range", min: "0", max: "1000", value: "0", class: "rv-scrub", "aria-label": "Scrub through the shot" });
   scrub.addEventListener("input", () => { stop(); over.currentTime = (scrub.value / 1000) * (over.duration || 0); });
@@ -98,37 +102,36 @@ export function reviewBoard(base, notes) {
 
   // barreja
   const mix = h("input", { type: "range", min: "0", max: "100", value: "100", "aria-label": "Opacity of the drawn notes" });
-  const mixRow = h("label", { class: "rv-mix" }, h("span", {}, "Current shot"), mix, h("span", {}, "With notes"));
+  const mixRow = h("label", { class: "rv-mix" }, h("span", {}, "Final version"), mix, h("span", {}, "With notes"));
   mix.addEventListener("input", () => { over.style.opacity = mix.value / 100; });
 
-  const side = chip("Side by side", (e) => {
-    const on = box.classList.toggle("side");
-    e.currentTarget.setAttribute("aria-pressed", String(on));
-  }, { class: "chip right", "aria-pressed": "false" });
-
   const box = h("div", { class: "review" }, tabBar, screen,
-    h("div", { class: "toolbar" }, playBtn, chip("‹ Frame", () => step(-1)), chip("Frame ›", () => step(1)), scrub),
-    h("div", { class: "toolbar" }, h("span", { class: "rv-label" }, "Speed"), ...speeds, side),
+    h("div", { class: "toolbar" }, playBtn, chip("‹ Frame", () => step(-1)), chip("Frame ›", () => step(1)), scrub,
+      h("span", { class: "rv-speed" }, h("span", { class: "rv-label" }, "Speed"), ...speeds)),
     mixRow,
-    h("p", { class: "hint" }, "Slide to fade the drawings over the current version, or go frame by frame."));
+    h("p", { class: "hint" }, "Slide to fade between this version and the final one, or go frame by frame."));
 
   over.addEventListener("loadedmetadata", () => {
+    // la graella pot tenir una altra proporció; si només canvien les franges negres, es retallen
+    const own = over.videoWidth / over.videoHeight;
+    if (current > last && own > baseRatio * 1.2) screen.style.setProperty("--ar", own);
+    else if (baseRatio) screen.style.setProperty("--ar", baseRatio);
     // el vídeo principal només es carrega quan segur que hi ha correccions
     if (!under.src) under.src = base;
     over.currentTime = Math.min(keepTime, over.duration - 0.01);
     refresh();
   });
-  under.addEventListener("loadedmetadata", () => { screen.style.setProperty("--ar", under.videoWidth / under.videoHeight); follow(); refresh(); });
+  under.addEventListener("loadedmetadata", () => { baseRatio = under.videoWidth / under.videoHeight; if (current <= last) screen.style.setProperty("--ar", baseRatio); follow(); refresh(); });
   over.addEventListener("timeupdate", () => { follow(); if (over.duration) scrub.value = String((over.currentTime / over.duration) * 1000); });
   over.addEventListener("seeked", follow);
 
   // si un vídeo de correccions no hi és, se'n treu la pestanya
   over.addEventListener("error", () => {
     tabs[current].remove(); tabs[current] = null;
-    const next = tabs.findIndex(Boolean);
-    if (next < 0) return box.remove();
+    const next = tabs.findIndex((t, n) => t && n < last);
+    if (next < 0) return box.remove(); // sense cap correcció el visor no té sentit
     tabs.forEach((t, n) => t?.setAttribute("aria-selected", String(n === next)));
-    current = next; over.src = notes[next];
+    current = next; over.src = sources[next];
   });
 
   // només es reprodueix quan es veu a la pantalla
@@ -138,9 +141,9 @@ export function reviewBoard(base, notes) {
   return box;
 }
 
-/* ---------- Vídeo amb marc de pel·lícula ---------- */
+/* ---------- Vídeo amb marc de pel·lícula, en bucle ---------- */
 export function filmClip(src) {
-  const v = h("video", { src, controls: true, loop: true, playsInline: true, preload: "metadata" });
+  const v = h("video", { src, autoplay: true, controls: true, loop: true, playsInline: true, preload: "metadata" });
   v.muted = true;
   const box = h("div", { class: "film" }, v);
   v.addEventListener("error", () => box.remove(), { once: true });

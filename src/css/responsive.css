@@ -1,6 +1,5 @@
 /* Responsive i preferències d'accessibilitat */
 @media (max-width: 720px) {
-  .brand { display: none; }
   .bar nav { gap: .8vw; }
   .sign { --nav-w: 14vw; --y: 0px; }
   .sign.active { --y: 14px; }
@@ -19,6 +18,5 @@
   dialog.wide { height: auto; }
   dialog.wide video, dialog.wide .more video { height: auto; }
 }
-/* a les pàgines amb text, els pòsters s'aparten per no tapar-lo */
-body:has(.stage) .posters:not(:hover, :focus-within, .peek) { transform: translateY(80%); }
 @media (max-width: 720px) { .mail { font-size: .95rem; } }
+@media (max-width: 720px) { body:has(.stage) { --poster-w: 20vw; } .words.with-side { grid-template-columns: 1fr; } }

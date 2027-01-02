@@ -3,13 +3,14 @@ Cada animació de la pàgina Animation té la seva carpeta, amb el nom de l'anim
   here-be-dragons/      principal.mp4
   kitchen-inspection/   principal.mp4
   not-fair/             principal.mp4
-  stigma/               principal.mp4
+  stigma/               principal.mp4, blocking1.mp4, blocking2.mp4, spline1.mp4,
+                        spline3.mp4, playblast.mp4, feedbackGeneral.mp4
   panther-chase/        principal.mp4, skinning.mp4, skin_abans.jpg, skin_despres.jpg,
-                        feedback1.mp4 ... feedback4.mp4, sequencia.mp4
+                        feedback1.mp4 ... feedback4.mp4, feedbackGeneral.mp4, sequencia.mp4
 
   showreel.mp4          la reel de la Home
 
-principal.mp4 és el vídeo del calaix i el de dalt de la fitxa.
+principal.mp4 és el vídeo del calaix i el de dalt de la fitxa. Ha de ser .mp4, un .mov no es veu.
 Per canviar un vídeo, substitueix el fitxer amb EXACTAMENT el mateix nom i fes Commit + Push.
 
 ORDRE AL CALAIX: a src/data/content.json, a dalt de tot, ANIMATION_ORDER.
@@ -18,5 +19,6 @@ ORDRE AL CALAIX: a src/data/content.json, a dalt de tot, ANIMATION_ORDER.
 AFEGIR VIDEOS A UNA ANIMACIÓ: posa'ls a la seva carpeta i, al bloc corresponent de
 content.json (ANIMATIONS), escriu-ne el nom a "videos" o a "notes" (dibuixos de correcció,
 que es poden fondre per sobre de principal.mp4; millor mateixa càmera i durada).
+"grid" és el vídeo amb totes les versions en play alhora (pestanya «All at once»).
 
 Format: MP4 (H.264 + àudio AAC). Mida: millor menys de 50 MB; GitHub no accepta més de 100 MB.

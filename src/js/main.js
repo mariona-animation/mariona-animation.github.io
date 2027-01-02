@@ -64,6 +64,8 @@ function reelPlayer() {
 const REEL_VOLUME = 0.5;
 const VOLUME = 0.7; // volum dels vídeos de Projects
 const soft = (v) => { v.volume = VOLUME; return v; };
+// guarda la proporció del vídeo perquè el CSS l'ajusti sense franges negres
+const fitRatio = (v) => { v.addEventListener("loadedmetadata", () => v.style.setProperty("--ar", v.videoWidth / v.videoHeight)); return v; };
 
 function youtube() {
   const id = C.CONFIG.showreelId;
@@ -116,7 +118,7 @@ const card = (c, cls = "") => h("article", { class: `card ${cls}` },
 const block = (title, ...kids) => h("section", {}, h("h2", {}, title), ...kids);
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
-// Armari: a cada compartiment, el vídeo del projecte amb la marioneta per davant
+// Armari: a cada compartiment, el vídeo del projecte i la placa amb el nom
 function Projects() {
   setTitle("Projects");
   const clip = (src, attrs) => {
@@ -128,9 +130,9 @@ function Projects() {
     ...C.PROJECTS.map((p, i) => { const id = `puppet${i + 1}`;
       const preview = clip(p.video, { autoplay: true, preload: "metadata" }); preview.muted = true;
       return h("button", { class: "slot", style: place(id), onclick: () => openModal({ title: p.title, wide: true,
-        body: h("div", {}, soft(clip(p.video, { class: "main-clip", autoplay: true, controls: true })),
+        body: h("div", {}, fitRatio(soft(clip(p.video, { class: "main-clip", autoplay: true, controls: true }))),
           h("p", { class: "sub" }, p.sub), h("p", {}, p.text), tags(p.tags)) }) },
-        h("span", { class: "peek-clip" }, preview), art(id, { fill: true }), h("span", { class: "plate" }, p.title)); }),
+        h("span", { class: "peek-clip" }, preview), h("span", { class: "plate" }, p.title)); }),
     h("p", { class: "caption" }, "Short films I’ve been part of. Pick one."));
   return { el: h("main", { class: "fit" }, h("h1", { class: "sr" }, "Projects"), scene) };
 }
@@ -153,11 +155,14 @@ const animBlock = (folder) => (b) => {
   const at = (file) => inFolder(folder, file);
   const media = [
     b.compare && compare(b.compare.map(at), b.zoom),
-    b.notes && reviewBoard(mainVideo(folder), b.notes.map(at)),
+    b.notes && reviewBoard(mainVideo(folder), b.notes.map((n) => (Array.isArray(n) ? [at(n[0]), n[1]] : at(n))), b.grid && at(b.grid)),
     ...(b.videos || []).map((file) => filmClip(at(file))),
   ].filter(Boolean);
   const el = h("section", { class: "part" + (b.onlyWithMedia ? " needs-media" : "") },
-    h("div", { class: "words" }, b.title && h("h2", {}, b.title), b.text && h("p", {}, b.text)),
+    // "side": un vídeo petit al costat del text
+    h("div", { class: "words" + (b.side ? " with-side" : "") },
+      h("div", {}, b.title && h("h2", {}, b.title), b.text && h("p", {}, b.text)),
+      b.side && filmClip(at(b.side))),
     media.length > 0 && h("div", { class: "media" }, ...media));
   // blocs que només tenen sentit amb el vídeo: amagats fins que carrega
   if (b.onlyWithMedia) el.addEventListener("loadedmetadata", () => el.classList.add("ready"), true);
@@ -181,7 +186,7 @@ function Animation() {
   const open = (f) => {
     openModal({ title: f.title, wide: true, body: h("div", {},
       f.sub && h("p", { class: "sub" }, f.sub),
-      soft(h("video", { class: "main-clip", src: mainVideo(f.folder), autoplay: true, loop: true, controls: true, playsInline: true })),
+      fitRatio(soft(h("video", { class: "main-clip", src: mainVideo(f.folder), autoplay: true, loop: true, controls: true, playsInline: true }))),
       // sota el vídeo: blocs definits a content.json (ANIMATIONS). Els fitxers que encara no hi són no es mostren.
       h("div", { class: "more" }, ...(f.blocks || []).map(animBlock(f.folder)))) });
   };
@@ -252,9 +257,9 @@ const path = () => (location.hash.replace(/^#/, "") || "/").replace(/\/+$/, "") 
 function shell() {
   const view = h("div", { class: "view", id: "view" }, h("div", { id: "main", tabindex: "-1" }));
   const links = C.NAV.map((n) => h("a", { href: `#${n.to}`, class: "sign", "data-to": n.to }, art(n.art, { fill: true }), art(`${n.art}Dark`, { fill: true, className: "dark" }), h("span", { class: "sr" }, n.label)));
-  const nina = h("button", { class: "nina", "aria-label": C.HOME.hello,
+  const nina = h("button", { class: "nina", "aria-label": "Make the puppet jump",
     onclick: () => { nina.classList.remove("jump"); void nina.offsetWidth; nina.classList.add("jump"); } },
-    art("nina", { fill: true }), h("span", { class: "bubble", "aria-hidden": "true" }, C.HOME.hello));
+    art("nina", { fill: true }));
   const poster = (href, label, id, external, extra) => h("div", { class: "item" },
     h("a", { href, "aria-label": label, ...(external && { target: "_blank", rel: "noopener noreferrer" }) }, art(id, { fill: true }), art(`${id}Dark`, { fill: true, className: "dark" })), extra);
   const posters = h("nav", { class: "posters", "aria-label": "Contact links" },
@@ -266,33 +271,21 @@ function shell() {
   const fx = h("div", { class: "fx", "aria-hidden": "true" }, art("fxParticles", { fill: true }), art("fxVignette", { fill: true }));
   document.getElementById("app").replaceChildren(skip,
     h("div", { class: "inner" }, view,
-      h("header", { class: "bar" }, h("a", { href: "#/", class: "brand" }, "Mariona Molera"), h("nav", { "aria-label": "Main" }, ...links)), posters),
+      h("header", { class: "bar" }, h("nav", { "aria-label": "Main" }, ...links)), posters),
     frame, fx);
-  return { view, main: view.querySelector("#main"), links, posters };
-}
-
-function posterBehaviour(posters) {
-  let peek = false, t;
-  const sync = () => posters.classList.toggle("peek", peek && !posters.classList.contains("full"));
-  window.addEventListener("wheel", (e) => {
-    if (e.deltaY > 0) { peek = true; clearTimeout(t); t = setTimeout(() => { peek = false; sync(); }, 3500); }
-    else if (e.deltaY < 0) peek = false;
-    sync();
-  }, { passive: true });
-  return { reset: () => { peek = false; clearTimeout(t); sync(); } };
+  return { view, main: view.querySelector("#main"), links };
 }
 
 async function start() {
   try { [C, ] = [await load("src/data/content.json")]; setArt(await load("src/data/art.json")); }
   catch (e) { document.getElementById("app").textContent = "Could not load site data. Serve the folder over HTTP (e.g. GitHub Pages)."; console.error(e); return; }
-  const ui = shell(); const pb = posterBehaviour(ui.posters); let current;
+  const ui = shell(); let current;
   const render = () => {
     const p = path(); current?.destroy?.();
     current = (ROUTES[p] || NotFound)();
     ui.main.replaceChildren(current.el);
     ui.view.scrollTo(0, 0);
     ui.links.forEach((a) => { const on = a.dataset.to === p; a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
-    ui.posters.classList.toggle("full", p === "/"); pb.reset();
   };
   window.addEventListener("hashchange", render);
   render();
