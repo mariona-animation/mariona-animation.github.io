@@ -43,12 +43,14 @@ function Home() {
       h("i", { style: { "--x": `${(i * 37) % 100}%`, "--y": `${(i * 53) % 90}%`, "--d": `${6 + (i % 7)}s`, "--w": `${-(i % 9)}s` } }))),
     ...["L", "R"].map((s) => h("div", { class: `curtain ${s === "L" ? "l" : "r"}` },
       layer(`curtain${s}Off`), layer(`curtain${s}On`, "on"))),
-    welcome, reel, lever, h("p", { class: "nameplate" }, T.name));
+    welcome, reel, lever,
+    h("div", { class: "nameplate" }, h("p", { class: "who" }, T.name), h("p", { class: "what" }, T.role),
+      h("button", { class: "sign-btn", onclick: () => { set(true); lever.focus({ preventScroll: true }); } }, T.watch)));
 
   const onKey = (e) => e.key === "Escape" && set(false);
   window.addEventListener("keydown", onKey);
   return {
-    el: h("main", {}, h("h1", { class: "sr" }, T.name), root),
+    el: h("main", {}, h("h1", { class: "sr" }, `${T.name}, ${T.role}`), root),
     destroy: () => window.removeEventListener("keydown", onKey),
   };
 }
@@ -117,6 +119,7 @@ const card = (c, cls = "") => h("article", { class: `card ${cls}` },
   h("h3", { class: "board-title" }, c.title), c.sub && h("p", { class: "sub" }, c.sub), c.text && h("p", {}, c.text), c.soon && h("p", { class: "soon" }, c.soon), tags(c.tags));
 const block = (title, ...kids) => h("section", {}, h("h2", {}, title), ...kids);
 const ext = { target: "_blank", rel: "noopener noreferrer" };
+const cvLink = () => (C.CONFIG.cv.endsWith(".pdf") ? { href: C.CONFIG.cv, download: "" } : { href: C.CONFIG.cv, ...ext });
 
 // Armari: a cada compartiment, el vídeo del projecte i la placa amb el nom
 function Projects() {
@@ -175,17 +178,19 @@ function fileSheet(f, i, total, open) {
   const src = mainVideo(f.folder);
   const v = h("video", { src, loop: true, playsInline: true, preload: "metadata" }); v.muted = true;
   const play = () => v.play().catch(() => {}), stop = () => { v.pause(); v.currentTime = 0; };
-  return h("button", { class: "file", "aria-label": f.title,
+  return h("button", { class: "file", "aria-label": `${f.title}, ${f.status}`,
     style: { zIndex: getArt(f.id).pos.z, "--k": total - 1 - i, "--rz": `${ROT3[i % ROT3.length]}deg` },
     onmouseenter: play, onmouseleave: stop, onfocus: play, onblur: stop, onclick: () => open(f) },
-    h("span", { class: "win" }, v), art(f.id, { fill: true }), h("span", { class: "tab-text" }, f.title));
+    h("span", { class: "win" }, v), art(f.id, { fill: true }), h("span", { class: "tab-text" }, f.title),
+    h("span", { class: `stamp ${f.status.toLowerCase()}` }, f.status));
 }
 
 function Animation() {
   setTitle("Animation");
   const open = (f) => {
     openModal({ title: f.title, wide: true, body: h("div", {},
-      f.sub && h("p", { class: "sub" }, f.sub),
+      h("p", { class: "facts" }, h("span", { class: `stamp ${f.status.toLowerCase()}` }, f.status),
+        h("span", {}, f.type), h("span", {}, `Role: ${f.role}`)),
       fitRatio(soft(h("video", { class: "main-clip", src: mainVideo(f.folder), autoplay: true, loop: true, controls: true, playsInline: true }))),
       // sota el vídeo: blocs definits a content.json (ANIMATIONS). Els fitxers que encara no hi són no es mostren.
       h("div", { class: "more" }, ...(f.blocks || []).map(animBlock(f.folder)))) });
@@ -210,7 +215,7 @@ function About() {
       h("aside", {},
         h("img", { class: "photo", src: "src/img/about/mariona.webp", alt: "Mariona holding a clapperboard on set" }),
         h("p", { class: "place" }, A.place),
-        h("p", { class: "actions" }, h("a", { class: "sign-btn", href: C.CONFIG.cv, ...ext }, "View my CV"), h("a", { class: "sign-btn", href: "#/contact" }, "Say hi"))),
+        h("p", { class: "actions" }, h("a", { class: "sign-btn", ...cvLink() }, "View my CV"), h("a", { class: "sign-btn", href: "#/contact" }, "Say hi"))),
       h("div", { class: "story" },
         h("div", { class: "card hello" }, h("h2", {}, A.headline), ...A.profile.map((t) => h("p", {}, t))),
         h("div", { class: "duo" }, ...A.craft.map((c) => card(c))),
@@ -222,7 +227,7 @@ function About() {
 
 function Contact() {
   setTitle("Contact");
-  const { email, linkedin, cv } = C.CONFIG, T = C.CONTACT;
+  const { email, linkedin } = C.CONFIG, T = C.CONTACT;
   const copy = h("button", { class: "sign-btn", onclick: async () => {
     try { await navigator.clipboard.writeText(email); copy.textContent = "Email copied"; }
     catch { copy.textContent = email; }
@@ -235,7 +240,7 @@ function Contact() {
       h("div", { class: "tickets" },
         ticket("Email", T.email, h("p", { class: "mail" }, email), h("p", { class: "actions" }, h("a", { class: "sign-btn", href: mailLink(), ...ext }, "Write me"), copy)),
         ticket("LinkedIn", T.linkedin, h("p", { class: "actions" }, h("a", { class: "sign-btn", href: linkedin, ...ext }, "Connect"))),
-        ticket("CV", T.cv, h("p", { class: "actions" }, h("a", { class: "sign-btn", href: cv, ...ext }, "Read it"))))));
+        ticket("CV", T.cv, h("p", { class: "actions" }, h("a", { class: "sign-btn", ...cvLink() }, "Read it"))))));
   el.el.classList.add("broad");
   return el;
 }
@@ -278,7 +283,7 @@ function shell() {
 
 async function start() {
   try { [C, ] = [await load("src/data/content.json")]; setArt(await load("src/data/art.json")); }
-  catch (e) { document.getElementById("app").textContent = "Could not load site data. Serve the folder over HTTP (e.g. GitHub Pages)."; console.error(e); return; }
+  catch (e) { console.error(e); return; } // es queda la versió bàsica de index.html
   const ui = shell(); let current;
   const render = () => {
     const p = path(); current?.destroy?.();

@@ -38,3 +38,8 @@ a { color: inherit; }
 /* ===== Escenes 16:9 (caben sempre dins el marc) ===== */
 .fit { min-height: 100%; display: grid; place-items: center; }
 .scene { position: relative; container-type: inline-size; width: min(100%, calc((100svh - 2 * var(--fw)) * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; background: var(--night); }
+/* versió bàsica sense JavaScript (apareix amb retard perquè no faci pampallugues) */
+.basic { position: fixed; inset: 0; overflow: auto; padding: 32px 20px; text-align: center; background: #2b1208; color: var(--paper); opacity: 0; animation: basic-in .2s 2s forwards; }
+.basic video { width: min(100%, 800px); background: #000; }
+.basic a { color: #ffd98a; }
+@keyframes basic-in { to { opacity: 1; } }

@@ -154,3 +154,14 @@ dialog.wide .more .film video { display: block; width: 100%; height: auto; max-h
 .story section > h2, .about-layout .place { display: table; margin-inline: 0; padding: 4px 16px; background: var(--paper); color: #7a1f12; border: 3px solid #120804; border-radius: 8px 12px 7px 11px; text-shadow: none; }
 .about-layout .place { color: var(--ink); width: 100%; }
 .pitch h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+/* portada: nom i especialitat ben grans, amb accés directe a la showreel */
+.nameplate { padding: 8px 26px 12px; bottom: 3%; font-family: var(--body); }
+.nameplate p { margin: 0; line-height: 1.15; }
+.nameplate .who { font: 400 clamp(1.5rem, 3.4vw, 2.8rem) var(--display); color: #7a1f12; }
+.nameplate .what { font-weight: 700; font-size: clamp(1rem, 1.7vw, 1.4rem); margin-bottom: 8px; }
+.lit .nameplate { visibility: hidden; }
+/* estat i dades de cada animació */
+.stamp { display: inline-block; padding: 1px 9px; border: 2px solid #120804; border-radius: 4px; font: 700 .85rem var(--body); color: #120804; background: #e2c98f; }
+.stamp.final { background: #f0b93d; }
+.file .stamp { position: absolute; right: 4%; top: 12%; font-size: calc(var(--wd) * .028); rotate: 4deg; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 10px; font-weight: 700; }

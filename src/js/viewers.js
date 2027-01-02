@@ -143,8 +143,10 @@ export function reviewBoard(base, notes, grid) {
 
 /* ---------- Vídeo amb marc de pel·lícula, en bucle ---------- */
 export function filmClip(src) {
-  const v = h("video", { src, autoplay: true, controls: true, loop: true, playsInline: true, preload: "metadata" });
+  const v = h("video", { src, controls: true, loop: true, playsInline: true, preload: "metadata" });
   v.muted = true;
+  // només es reprodueix quan es veu
+  new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.25 }).observe(v);
   const box = h("div", { class: "film" }, v);
   v.addEventListener("error", () => box.remove(), { once: true });
   return box;

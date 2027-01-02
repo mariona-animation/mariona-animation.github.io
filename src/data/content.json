@@ -51,7 +51,6 @@
   "ANIMATIONS": {
     "panther-chase": {
       "title": "Panther Chase",
-      "sub": "Body mechanics and creature animation, work in progress",
       "blocks": [
         {
           "text": "In this shot, everything has to drag and follow through, from the vine right down to the tip of the panther’s tail. The hardest part was her zigzag. Getting that S shape to feel sinuous turned into something hypnotic, and I may have stared at it longer than necessary. The man still deserves more love and I have a few silhouettes left to fight."
@@ -87,11 +86,13 @@
             64
           ]
         }
-      ]
+      ],
+      "role": "Animator, plus skinning fixes",
+      "type": "Body mechanics · Creature",
+      "status": "WIP"
     },
     "stigma": {
       "title": "Stigma",
-      "sub": "Character animation, final render",
       "blocks": [
         {
           "text": "A short film about a mother from an alien civilisation who has to sacrifice her child as part of a ritual. I collaborated on Stigma as an animator, and this shot is from the birth sequence."
@@ -112,11 +113,13 @@
           ],
           "grid": "feedbackGeneral.mp4"
         }
-      ]
+      ],
+      "role": "Animator",
+      "type": "Character animation",
+      "status": "Final"
     },
     "not-fair": {
       "title": "Not Fair",
-      "sub": "Acting and lip sync, work in progress. Sound on!",
       "blocks": [
         {
           "text": "My second ever acting shot, and I picked audio I couldn’t resist: Brennan Lee Mulligan and Aabria Iyengar on Adventuring Academy, Dimension 20’s talk show. I love Dimension 20 and those voices. When the audio is that good, you work very hard to deserve it."
@@ -125,11 +128,13 @@
           "title": "Where it’s at",
           "text": "I wanted to reinterpret the whole story and take it away from the D&D table. In my version, a son comes back home after being a pretty awful son to his mum. But this time she won’t let him in. It starts at a doorway with the two of them and moves in closer until it ends on him, closing his eyes. The first shots still need work, I know, but the last two are very close to pure drama."
         }
-      ]
+      ],
+      "role": "Animator",
+      "type": "Acting · Lip sync",
+      "status": "WIP"
     },
     "kitchen-inspection": {
       "title": "Kitchen Inspection",
-      "sub": "Cartoon acting and comedy, previs (work in progress)",
       "blocks": [
         {
           "text": "I can’t lie: even though it’s still in previs, this one is my favourite. An inspector goes through a kitchen terrorising the young chef. I love it when he checks the fridge and gets so close to the camera that you really get to meet his sniffing nose."
@@ -138,11 +143,13 @@
           "title": "Breaking physics, politely",
           "text": "Time and I aren’t getting along, but you can already see where the laughs are meant to go. An exaggerated cartoon style is harder than it looks: the silhouette can be completely impossible, but it still has to make sense. I have so much fun with it. Turns out I have the soul of a Looney Tune."
         }
-      ]
+      ],
+      "role": "Animator",
+      "type": "Cartoon acting · Comedy",
+      "status": "WIP"
     },
     "here-be-dragons": {
       "title": "Here Be Dragons",
-      "sub": "Creature animation, final render",
       "blocks": [
         {
           "text": "That’s Azuzhena, an aquatic dinosaur. As you can see, she’s very big and lives underwater, but she also has wings! So one reference animal wasn’t going to cover all of that, and that’s why I went looking for a few."
@@ -151,7 +158,10 @@
           "title": "My animal references",
           "text": "For the enormous size, I chose whales. For that reptile way of moving through water, crocodiles. And for the wings underwater, I looked at fish and manta rays. My favourite part was the small stuff: the way those wings react to the water."
         }
-      ]
+      ],
+      "role": "Animator",
+      "type": "Creature animation",
+      "status": "Final"
     }
   },
   "PROJECTS": [
@@ -191,15 +201,17 @@
   "HOME": {
     "lever": "Showreel lever",
     "sign": "Welcome to the showreel",
-    "name": "Mariona Molera, junior 3D animator"
+    "name": "Mariona Molera",
+    "role": "3D Character Animator",
+    "watch": "▶ Watch showreel"
   },
   "ABOUT": {
-    "role": "Junior 3D animator",
+    "role": "3D Character Animator",
     "place": "Barcelona, open to relocate. Catalan, Spanish and English.",
     "profile": [
-      "I’m a junior 3D animator with a cartoon heart. Give me a strong pose, a well-timed gag and some squash and stretch and I’m a very happy person. I love it when a character looks alive and people laugh, or get a bit emotional. I like layout too, deciding where the camera stands so the joke (or the heartbreak) really lands.",
-      "I love getting feedback, because it’s the fastest way to find out what isn’t working. And if you ask me for mine, you’ll get an honest answer, said nicely.",
-      "I know what’s going on inside the puppet too. I rig and I write Python, so when a control won’t do what the shot needs, I can open it up and fix it.",
+      "I’m a 3D character animator with a cartoon heart. Acting, comedy and creatures are my favourite things to animate: give me a strong pose, a well-timed gag and some squash and stretch and I’m a very happy person.",
+      "I love getting feedback, because it’s the fastest way to find out what isn’t working.",
+      "As a bonus, I rig and write Python, so when a control won’t do what the shot needs, I can open the puppet and fix it.",
       "What I’m looking for: a junior animator spot where acting matters and I can keep learning."
     ],
     "experience": [
